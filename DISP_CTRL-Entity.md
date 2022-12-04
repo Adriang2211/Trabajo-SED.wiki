@@ -27,3 +27,7 @@ Esta entidad es la entidad encargada de representar toda la información necesar
 
 * DISP_SEL: salida de selección del dígito. Irá rotando para encender cada vez un dígito.
 * DISP_DATA: salida para el control de los 7 segmentos.
+
+## Arquitectura ##
+### Entidades empleadas ###
+* Multiplexor: permite seleccionar los datos que recibe el decodificador de BCD a 7 segmentos. [Documentación sobre la entidad MUX (Multiplexor)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/Multiplexor)
