@@ -1,6 +1,6 @@
 Para seguir una estructura de disemo Top-Bottom, se crea una entidad global de arquitectura estructural cuyo funcionamiento se base en los diferentes componentes que la forman
 ## Entidad
-### Varables
+### Variables
 ` generic`
 
         button_width    : positive := 4;      
