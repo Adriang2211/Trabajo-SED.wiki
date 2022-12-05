@@ -31,3 +31,4 @@ Esta entidad es la entidad encargada de representar toda la información necesar
 ## Arquitectura ##
 ### Entidades empleadas ###
 * Multiplexor: permite seleccionar los datos que recibe el decodificador de BCD a 7 segmentos. [Documentación sobre la entidad MUX (Multiplexor)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/Multiplexor)
+* Divisor de frecuencia: permite utilizar una frecuencia más baja que la del reloj de la placa para el control de los displays de 7 segmentos. [Documentación sobre la entidad FREQ_DIV (Divisor de frecuencia)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/FREQ_DIV-Entity)
