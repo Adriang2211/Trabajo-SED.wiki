@@ -29,6 +29,21 @@ Esta entidad es la entidad encargada de representar toda la información necesar
 * DISP_DATA: salida para el control de los 7 segmentos.
 
 ## Arquitectura ##
+### Funcionamiento general de la arquitectura ###
+La entidad DISP_CTRL es una entidad que une una serie de entidades que son las que realizan cada una de las tareas. Es por ello que se emplea una arquitectura estructural.
+
+Por una parte es necesario convertir los datos recibidos a valores de una sola cifra y a BCD. Para ello se emplea la entidad DEC2BCD (Decimal a BCD), que recibe números codificados en binario de hasta dos cifras obteniendo una cifra por separado en cada una de las salidas. Estas salidas en BCD ya pueden ser interpretadas posteriormente por el decodificador de BCD a 7 segmentos.
+
+Nótese que se ha hablado de que los datos recibidos son minutos y segundos, pero la entrada de esta entidad DISP_CTRL es el tiempo en segundos. Para ello se ha creado una entidad (TIME_CONV) que convierte los segundos a minutos y segundos.
+
+Todo esto permite hacer llegar a los displays la información necesaria para el control de los 7 segmentos. Sin embargo como solo se puede controlar un display de 7 segmentos cada vez, hay que añadir una entidad que tiene una doble funcionalidad: por un lado permite elegir cuál de los displays está encendido en cada momento y por otra parte selecciona que datos llegan al decodificador de BCD a 7 segmentos. De esta forma se puede utilizar un único decodificador en lugar de que cada uno de los dígitos tenga asociado uno.
+
+Para lo anterior, la frecuencia de funcionamiento puede ser mucho menor de 100MHz, puesto que el ojo humano a partir de unas decenas de hercios no va a percibir que los displays no están encendidos todo el tiempo y que se van encendiendo de uno en uno. Para utilizar una frecuencia menor se emplea un divisor de frecuencia.
+
+
+
 ### Entidades empleadas ###
 * Multiplexor: permite seleccionar los datos que recibe el decodificador de BCD a 7 segmentos. [Documentación sobre la entidad MUX (Multiplexor)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/Multiplexor)
 * Divisor de frecuencia: permite utilizar una frecuencia más baja que la del reloj de la placa para el control de los displays de 7 segmentos. [Documentación sobre la entidad FREQ_DIV (Divisor de frecuencia)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/FREQ_DIV-Entity)
+* Selector de dígitos: va seleccionando un dígito cada vez. [Documentación sobre la entidad DIG_SEL](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/DIG_SEL-Entity)
+*  Decodificador de BCD a 7 segmentos, para el manejo de los displays. [Documentación de la entidad DCDR7SEG](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/DCDR7SEG-Entity)
