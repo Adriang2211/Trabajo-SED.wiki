@@ -9,5 +9,7 @@ Debe tenerse en cuenta que el número de señales de reloj que pueden utilizarse
 
 `CLK_OUT : out std_logic;` : señal de reloj de salida.
 
+`RESET : std_logic;` : señal de reset. Aunque en teoría no es necesario, se añade por si ocurriese algún fallo completamente ajeno al funcionamiento del programa, como que por interferencias, el valor del contador que internamente utiliza la entidad pasase a tener un número negativo.
+
 ## Arquitectura ##
 Consiste en un contador cuyo valor se incrementa en una unidad en cada ciclo del reloj de entrada. Cuando el contador alcanza el valor especificado por el genérico "DIVIDE" la salida vale 1 durante un ciclo. La señal de reloj generada por lo tanto no es cuadrada, es rectangular, pero esto no tiene mayores consecuencias de cara a su uso como señal de reloj para otras entidades.
