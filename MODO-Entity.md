@@ -7,3 +7,7 @@
 ### Entradas ###
 
 ### Salidas ###
+
+## Arquitectura ##
+
+### Entidades empleadas ###
