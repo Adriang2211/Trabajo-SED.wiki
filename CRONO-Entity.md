@@ -19,5 +19,5 @@
         LOAD_ENABLE:  IN STD_LOGIC; -- WHEN '1' LOAD 
 ### Salidas ###
         TIMES     : out UNSIGNED (out_time_width-1 downto 0); -- Salda del cronometro en segundos
-        LOAD_OUT: out unsigned (in_time_width-1 downto 0);
+        LOAD_OUT: out unsigned (in_time_width-1 downto 0); -- Carga asíncrona
         ENDING: out std_logic  
