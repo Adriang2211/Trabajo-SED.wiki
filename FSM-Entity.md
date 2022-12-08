@@ -1,5 +1,7 @@
 # Entidad FSM - Máquina de estados finita #
 Es la máquina de estados que coordina el funcionamiento del sistema.
+
+![Esquema sin salidas de la máquina de estados](https://github.com/Adriang2211/Trabajo-SED-VHDL/blob/main/IMG_WIKI/M%C3%A1quina%20de%20estados%20-%20sin%20salidas.jpg)
 ## Generic ##
 
 ## Ports ##
