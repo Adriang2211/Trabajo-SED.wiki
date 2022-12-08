@@ -1,3 +1,5 @@
+![Esquema simplificado de la entidad top](https://github.com/Adriang2211/Trabajo-SED-VHDL/blob/main/IMG_WIKI/Esquema%20entidad%20top.jpg)
+
 Para seguir una estructura de disemo Top-Bottom, se crea una entidad global de arquitectura estructural cuyo funcionamiento se base en los diferentes componentes que la forman
 ## Entidad
 ### Variables
