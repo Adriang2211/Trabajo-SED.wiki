@@ -1,6 +1,10 @@
 # Entidad DISP_CTRL - Control de los displays #
 Esta entidad es la entidad encargada de representar toda la información necesaria en los displays. Para ello, recibe los datos de interés de otras entidades en formato binario sin signo. Posteriormente, debe convertir los datos a BCD para poder representarlos en los displays. Adicionalmente, debe controlar que los displays se vayan encendiendo de uno en uno con la cifra correspondiente. Para hacer todo esto, esta entidad está dividida a su vez en entidades que realizan tareas de menor complejidad.
 
+Los datos se representarían de la siguiente forma de cara al usuario:
+
+![Interfaz usuario sin  botones - solo displays](https://github.com/Adriang2211/Trabajo-SED-VHDL/blob/main/IMG_WIKI/Interfaz%20usuario.png)
+
 ## Generic ##
 `generic`
 
