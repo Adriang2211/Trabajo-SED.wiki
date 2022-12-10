@@ -27,12 +27,19 @@ Para poder controlar todos los displays de 7 segmentos se debe ir iluminando uno
 El funcionamiento es relativamente parecido al del [divisor de frecuencia](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/FREQ_DIV-Entity#arquitectura), con la diferencia de que esta vez la salida es el contador interno que el divisor de frecuencia utilizaba.
 Se crea un contador interno que va aumentando en una unidad en cada ciclo de reloj. El valor de ese contador representa el dígito que está seleccionado en cada momento.
 
-Una de las salidas de la entidad - la que se conectará a la entrada de selección del multiplexor - es directamente la salida del contador codificada en binario.
-
-Por otra parte se debe escribir la salida en binario, para lo cual hay que implementar un decodificador que active una de las ocho líneas que controlan los terminales comunes de los displays. Aunque podría hacerse en una entidad separada, dada la sencillez e inmediatez del código se implementa directamente aquí mediante un proceso:
+Por una parte se debe escribir la salida en binario, para lo cual hay que implementar un decodificador que active una de las ocho líneas que controlan los terminales comunes de los displays. Aunque podría hacerse en una entidad separada, dada la sencillez e inmediatez del código se implementa directamente aquí mediante un proceso:
 
     asignacion_salida: process (CLK)
-        begin
-            BIN_SEL <= (others => '0');
-            BIN_SEL(contador) <= '1';
+    begin
+        if Reset='1' then
+             BIN_SEL <= (others => '1');
+             UINT_SEL <= (others=> '1');   
+        elsif rising_edge (CLK) then
+            BIN_SEL <= (others => '1');
+            BIN_SEL(contador) <= '0';
+            UINT_SEL <= std_logic_vector(to_unsigned(contador, DIGITS_RANGE));   
+            end if;
         end process;
+
+Por otra parte como se puede observar se ha implementado también en el mismo proceso la asignación de la salida para la selección en el multiplexor, que es directamente el valor del contador convertido a `std_logic_vector`. 
+También, como puede observarse cuando RESET se encuentra activo se ponen todas las salidas a 1 para que no se encienda ningún display. La salida para la selección del canal mediante el multiplexor (`UINT_SEL`) se pone toda a 1, lo que implica escoger un canal en el multiplexor, pero esto de cara al usuario es irrelevante porque al estar apagados los displays no se verá la información seleccionada.
