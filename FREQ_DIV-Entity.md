@@ -13,3 +13,17 @@ Debe tenerse en cuenta que el número de señales de reloj que pueden utilizarse
 
 ## Arquitectura ##
 Consiste en un contador cuyo valor se incrementa en una unidad en cada ciclo del reloj de entrada. Cuando el contador alcanza el valor especificado por el genérico "DIVIDE" la salida vale 1 durante un ciclo. La señal de reloj generada por lo tanto no es cuadrada, es rectangular, pero esto no tiene mayores consecuencias de cara a su uso como señal de reloj para otras entidades.
+
+    process (CLK_IN, RESET)
+    begin
+        CLK_OUT <= '0';
+        if (RESET = '0') then
+            counter <= 0;
+        elsif (rising_edge(CLK_IN)) then
+            counter <= counter +1;
+            if (counter = (DIVIDE-1)) then
+                counter <= 0;
+                CLK_OUT <= '1';
+            end if;
+        end if;
+    end process;
