@@ -46,9 +46,15 @@ Todo esto permite hacer llegar a los displays la información necesaria para el 
 Para lo anterior, la frecuencia de funcionamiento puede ser mucho menor de 100MHz, puesto que el ojo humano a partir de unas decenas de hercios no va a percibir que los displays no están encendidos todo el tiempo y que se van encendiendo de uno en uno. Para utilizar una frecuencia menor se emplea un divisor de frecuencia.
 
 
-
 ### Entidades empleadas ###
 * Multiplexor: permite seleccionar los datos que recibe el decodificador de BCD a 7 segmentos. [Documentación sobre la entidad MUX (Multiplexor)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/Multiplexor)
 * Divisor de frecuencia: permite utilizar una frecuencia más baja que la del reloj de la placa para el control de los displays de 7 segmentos. [Documentación sobre la entidad FREQ_DIV (Divisor de frecuencia)](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/FREQ_DIV-Entity)
 * Selector de dígitos: va seleccionando un dígito cada vez. [Documentación sobre la entidad DIG_SEL](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/DIG_SEL-Entity)
 *  Decodificador de BCD a 7 segmentos, para el manejo de los displays. [Documentación de la entidad DCDR7SEG](https://github.com/Adriang2211/Trabajo-SED-VHDL/wiki/DCDR7SEG-Entity)
+
+## Displays en funcionameinto ##
+En las siguientes imágenes a "cámara lenta" se puede apreciar como se van iluminando los displays de uno en uno gracias a la selección hecha por DISP_SEL. Mientras que se ilumina cada uno de los displays, en paralelo se introducen los datos adecuados en el decodificador de BCD a 7 segmentos gracias al multiplexor de 8 entradas.
+
+
+![](https://github.com/Adriang2211/Trabajo-SED/blob/main/IMG_WIKI/Displays%20a%20camara%20lenta.png)
+*Debido a la velocidad a la que cambian los displays (a pesar de que incluso se redujo para poder grabar el video) en algunas de las imágenes se ven dos displays encendidos a la vez. Es en cierto modo el efecto que se pretende conseguir de cara al ojo humano, haciendo que parezca que todos los displays están encendidos a la vez.
