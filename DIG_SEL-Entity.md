@@ -31,9 +31,10 @@ Por una parte se debe escribir la salida en binario, para lo cual hay que implem
 
     asignacion_salida: process (CLK)
     begin
-        if Reset='1' then
-             BIN_SEL <= (others => '1');
-             UINT_SEL <= (others=> '1');   
+    begin
+        if Reset='0' then
+            BIN_SEL <= (others => '1');
+            UINT_SEL <= (others=> '1');   
         elsif rising_edge (CLK) then
             BIN_SEL <= (others => '1');
             BIN_SEL(contador) <= '0';
