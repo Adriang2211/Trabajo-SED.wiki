@@ -44,3 +44,7 @@ Por una parte se debe escribir la salida en binario, para lo cual hay que implem
 
 Por otra parte como se puede observar se ha implementado también en el mismo proceso la asignación de la salida para la selección en el multiplexor, que es directamente el valor del contador convertido a `std_logic_vector`. 
 También, como puede observarse cuando RESET se encuentra activo se ponen todas las salidas a 1 para que no se encienda ningún display. La salida para la selección del canal mediante el multiplexor (`UINT_SEL`) se pone toda a 1, lo que implica escoger un canal en el multiplexor, pero esto de cara al usuario es irrelevante porque al estar apagados los displays no se verá la información seleccionada.
+
+## Funcionamiento de la selección de dígitos ##
+![](https://github.com/Adriang2211/Trabajo-SED/blob/main/IMG_WIKI/Displays%20a%20camara%20lenta.png)
+Se muestra como se van seleccionando los displays de uno en uno. (En algunas de las imágenes aparecen dos iluminados por la velocidad a la que cambian. Este de hecho es el efecto que se quiere conseguir de cara al ojo humano).
