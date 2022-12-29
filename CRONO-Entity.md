@@ -25,6 +25,8 @@ Es el máximo tiempo del reloj.
 ### Entradas ###
         UP_INC:in  STD_LOGIC;
         DOWN_INC:in  STD_LOGIC;
+Estas dos entradas son las entradas para el componente que configurará la carga. Flancos positivos en estas dos señales implicarán un incremento un decremento de la carga.
+
         UP_NDOWN : in  STD_LOGIC; -- Habilitar cuenta hacia arriba o hacia abajo (salida negada)
         CE       : in  STD_LOGIC; -- Count enable
         CLK      : in  STD_LOGIC; -- Señal de reloj
