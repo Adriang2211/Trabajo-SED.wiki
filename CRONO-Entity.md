@@ -113,3 +113,38 @@ Estas variables son propias del process y se utilizan para asignaciones
        variable ceros: unsigned(LOAD'length-1 downto 0):= (others=>'0');
        variable final: std_logic :='0';-- se crea una variable para jugar con la logica que implica
        variable maxi: unsigned (Times'range) := to_unsigned (max_time, Times'length);
+
+**Código del reloj**
+
+      rising_edge(clk_1_sec) THEN 
+                 IF ENABLE='1' THEN 
+                  if  CE='1'  THEN 
+                    if UP_NDOWN='1'  THEN 
+                          -- CONTADO HACIA ARRIBA DEL RELOJ HASTA máximo
+                         count_i<=(count_i+1);
+                             if count_i > maxi-1 then --debido a que count_i es una señal, la comprobación de final debe 
+                                                     -- hacerse para un valor anterior ya que así para el siguiente periodo ya valdrá 0
+                                                     -- si esta fuese una variable, la cndición de final sería la normal
+                                 
+                                 count_i<=maxi;
+                                
+                             end if;
+                     ELSIF UP_NDOWN='0' and final='0' THEN  --CONTADO HACIA ABAJO
+                        load_i<=load_i-1;
+                        count_i<=load_i;
+                             if load_i<=ceros then--debido a que load_i es una señal, la comprobación de final debe 
+                                                    -- hacerse para un valor anterior ya que así para el siguiente periodo ya valdrá 0
+                                 final:='1';
+                             end if;
+                      
+                       END IF; 
+                    end if; 
+                    END IF;
+                 END IF;
+                 ending<=final;
+             
+              
+     end process;
+
+              LOAD_OUT<=STD_LOGIC_VECTOR(LOAD);   
+              TIMES<=STD_LOGIC_VECTOR(count_i);
