@@ -109,6 +109,7 @@ Como lista de sensibilidad se incluyen las señales de reloj y las entradas así
 
 **Definición de Variables:**
 Estas variables son propias del process y se utilizan para asignaciones 
+
        variable ceros: unsigned(LOAD'length-1 downto 0):= (others=>'0');
        variable final: std_logic :='0';-- se crea una variable para jugar con la logica que implica
        variable maxi: unsigned (Times'range) := to_unsigned (max_time, Times'length);
