@@ -53,3 +53,5 @@ Salida del cronometro en segundos.
 
         ENDING: out std_logic  
 Flag de finalización de la cuenta, utilizado en la entidad de la máquina de estados
+
+## Arquitectura
