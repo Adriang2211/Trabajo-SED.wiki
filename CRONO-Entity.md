@@ -70,4 +70,19 @@ Señal que funciona como salida del divisor de frecuencia y actúa como un pulso
     signal ending_i: std_logic;
 Señal de final para no trabajar implícitamente con una salida. Su valor se asigna a la salida   ENDING
 ### Configuración de la Carga
-La carga se configura mediante el uso de un component del tipo
+La carga se configura mediante el uso de un component del tipo INCREMENT
+
+     increment_load: INCREMENT
+         generic map(
+             out_width => in_time_width, 
+             conversion=>conversion,
+             maximo=>max_time
+         )
+         port map(
+             ENTRY_UP=>UP_INC,
+             ENTRY_DOWN=>DOWN_INC,
+             CLK=>CLK,  
+             RESET=>RESET,
+             ENABLE=>LOAD_ENABLE,
+             OUTP=>LOAD
+         );
