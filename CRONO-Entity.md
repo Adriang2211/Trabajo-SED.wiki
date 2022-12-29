@@ -27,13 +27,29 @@ Es el máximo tiempo del reloj.
         DOWN_INC:in  STD_LOGIC;
 Estas dos entradas son las entradas para el componente que configurará la carga. Flancos positivos en estas dos señales implicarán un incremento un decremento de la carga.
 
-        UP_NDOWN : in  STD_LOGIC; -- Habilitar cuenta hacia arriba o hacia abajo (salida negada)
-        CE       : in  STD_LOGIC; -- Count enable
-        CLK      : in  STD_LOGIC; -- Señal de reloj
-        RESET    : in  STD_LOGIC; -- Reset asincrono
-        ENABLE   : in  STD_LOGIC; -- Chip enable en la configuracion 
-        LOAD_ENABLE:  IN STD_LOGIC; -- WHEN '1' LOAD 
+        UP_NDOWN : in  STD_LOGIC; 
+ Habilitar cuenta hacia arriba o hacia abajo (salida negada)
+
+        CE       : in  STD_LOGIC; 
+ Count enable
+
+        CLK      : in  STD_LOGIC;
+ Señal de reloj
+
+        RESET    : in  STD_LOGIC; 
+ Reset asincrono
+
+        ENABLE   : in  STD_LOGIC; 
+Chip enable en la configuracion 
+
+        LOAD_ENABLE:  IN STD_LOGIC; 
+WHEN '1' LOAD 
 ### Salidas ###
-        TIMES     : out UNSIGNED (out_time_width-1 downto 0); -- Salda del cronometro en segundos
-        LOAD_OUT: out unsigned (in_time_width-1 downto 0); -- Carga asíncrona
+        TIMES     : out UNSIGNED (out_time_width-1 downto 0);
+Salida del cronometro en segundos.
+
+        LOAD_OUT: out unsigned (in_time_width-1 downto 0);
+ Carga asíncrona.
+
         ENDING: out std_logic  
+Flag de finalización de la cuenta, utilizado en la entidad de la máquina de estados
