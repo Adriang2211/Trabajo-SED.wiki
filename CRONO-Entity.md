@@ -1,10 +1,24 @@
 # Entidad CRONO #
+La entidad Crono tiene como ibjetivo funcionar como un reloj que pueda realizar cuentas tanto ascendentes , hasta un máximo fijado por lo sparámetros genericos de su entidad o contar decreciendo el contador desde una carga asignada. La propia entidad , mediante el uso de componentes de otras entidades se encarga también del control de dicha configuración de carga.
 ## Generic ##
-        in_time_width : positive := 7; -- Ancho para minutos
+        in_time_width : positive := 7;
+Este valor es el ancho de datos de entrada, es decir de la carga.
+
         out_time_width : positive := 13;
-        divide: positive:= 100000000;-- Ancho para segundos
+Este valor es el ancho de los datos de salida.
+
+        divide: positive:= 100000000;
+
+Este valor es el encargado de fihar el valor para el cual el componente FREQ_DIV generará un flanco positivo , a partir de la señal de reloj propia de la placa de 100MHz.
+
         conversion: positive:=30;
+
+El valor conversion indica cuanto incrementará la carga por cada pulsación de entrada. Es decir, un pulso de boton de aumentar LOAD se reflejará internamente en la cuenta como la adición de 30 segundos.
+
         max_time: positive:=5940
+
+Es el máximo tiempo del reloj.
+
 ## Ports ##
        
       
