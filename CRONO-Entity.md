@@ -55,3 +55,19 @@ Salida del cronometro en segundos.
 Flag de finalización de la cuenta, utilizado en la entidad de la máquina de estados
 
 ## Arquitectura
+La arquitectura de la entidad se puede dividir en tres partes, la generación del pulso cada segundo, la modificación de la carga y por último el funcionamiento propio del reloj como cuenta ascendente y descendente.
+### Señales
+    signal Load: UNSIGNED (in_time_width-1 downto 0);
+    signal load_i : unsigned(Times'range);
+Estas dos señales sirven para la carga, ya sea del componente de incremento y luego para la asignación dentro del process del propio CRONO
+
+    signal count_i: unsigned(Times'range):=(others=>'0');
+Señal interna para la cuenta en segundos, qu eal final será asignada a la salida de la cuenta.
+
+    signal clk_1_sec: std_logic ;
+Señal que funciona como salida del divisor de frecuencia y actúa como un pulso cada segundo
+
+    signal ending_i: std_logic;
+Señal de final para no trabajar implícitamente con una salida. Su valor se asigna a la salida   ENDING
+### Configuración de la Carga
+La carga se configura mediante el uso de un component del tipo
