@@ -86,3 +86,29 @@ La carga se configura mediante el uso de un component del tipo INCREMENT
              ENABLE=>LOAD_ENABLE,
              OUTP=>LOAD
          );
+
+### Configuración de la frecuencia de reloj
+La configuración de la frecuencia para conseguir un flanco positivo cada segundo se consigue con el componente FREQ_ DIV
+
+    component FREQ_DIV is
+      Generic(
+         DIVIDE  : positive := 10
+     );
+     Port ( 
+         CLK_IN : in STD_LOGIC;
+          RESET: in std_logic ;
+         CLK_OUT : out STD_LOGIC
+         );
+    end component;
+
+### Cuenta ascendente y descendente
+
+La funcionalidad se realiza mediante un process
+   up_down_counter: process(CLK,clk_1_sec, RESET,LOAD_ENABLE) 
+Como lista de sensibilidad se incluyen las señales de reloj y las entradas asíncronas
+
+**Definición de Variables:**
+Estas variables son propias del process y se utilizan para asignaciones 
+       variable ceros: unsigned(LOAD'length-1 downto 0):= (others=>'0');
+       variable final: std_logic :='0';-- se crea una variable para jugar con la logica que implica
+       variable maxi: unsigned (Times'range) := to_unsigned (max_time, Times'length);
