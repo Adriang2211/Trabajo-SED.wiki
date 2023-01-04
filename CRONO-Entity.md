@@ -148,3 +148,22 @@ Estas variables son propias del process y se utilizan para asignaciones
 
               LOAD_OUT<=STD_LOGIC_VECTOR(LOAD);   
               TIMES<=STD_LOGIC_VECTOR(count_i);
+
+## Resultados simulaciones
+Se ha realizado un test bench para asegurar el correcto funcionamineto de la entidad. 
+La cuenta se activa siempre y cuando se den las conidiciones de CE= 1 ENABLE=1 y LOAD_Enable=0 y este activo uno de los dos modos de cuenta.
+
+![image](https://user-images.githubusercontent.com/60939695/210584430-df2fbee2-3ddb-4789-893c-bdf9250dc8b9.png)
+
+Se observa como cuando se activa la cuenta negativa la arquitectura espera a que haya un ciclo del nuevo reloj para empezar a contar hacia a abajo desde la carga
+![image](https://user-images.githubusercontent.com/60939695/210583127-f6f7f0bf-e28d-4ea5-abf7-56fa49e9e02b.png)
+
+Se comprueba también el correcto funcionamiento del componente increment ya que la carga se incrementa con cada entrada en la cantidad fijada. Si se activan las dos entradas a la cez la carga no se modifica.
+
+![image](https://user-images.githubusercontent.com/60939695/210584888-0e277105-2fe3-42fc-a58d-1f8a79c244ad.png)
+
+
+
+
+Una vez la carga llega a cero el contador se detiene y se activa la señal de finalización
+![image](https://user-images.githubusercontent.com/60939695/210583284-7e3952d7-ea14-4537-88d7-50128f414fd9.png)
