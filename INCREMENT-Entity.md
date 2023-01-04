@@ -1,5 +1,5 @@
 # Introducción
-
+La funcion de esta entidad es incrementar una variable a cada entrada del sistema . Esta variable podrá ser incrementada en saltos fijados por sus genéricos.
 ## Generic
      Generic (
          out_width :positive; 
