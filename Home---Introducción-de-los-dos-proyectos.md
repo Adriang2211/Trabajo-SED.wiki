@@ -42,6 +42,8 @@ En un primer momento se establecen las entradas y salidas que la entidad top deb
 
 # Introducción micros #
 El proyecto elegido para implementar con el microcontrolador STM32F411 es un sistema de riego.
+![image](https://user-images.githubusercontent.com/61050000/210877468-76156141-d892-4064-9110-5a358e4ea5d1.png)
+
 
 ## Funciones básicas del proyecto ##
 Estas son las funciones básicas del proyecto que se prevé implementar, sin perjuicio de que se pudieran añadir algunas de las funcionalidades adicionales contempladas más abajo.
