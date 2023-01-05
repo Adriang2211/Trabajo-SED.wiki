@@ -1,0 +1,21 @@
+# Pruebas de funcionamiento del trabajo de microcontroladores #
+Cuando se inicia el sistema se muestra un mensaje en la pantalla dando la bienvenida y un segundo más tarde comienza el bucle de ejecución del programa.
+Existen cuatro estados en los que puede estar el sistema que se repasan a continuación.
+Hay que tener en cuenta en línea generales que debe tenerse la precaución de que la bomba solo funcione con agua. Para ello hay un sensor que detecta cuando el nivel de agua queda por debajo de la bomba de agua. El sensor está programado de forma que se indican 4 niveles de agua (0-25%, 25-50%, 50-75% y 75-100%). Debe tenerse en cuenta que ni la precisión ni la sensibilidad de los sensores empleados es muy elevada cuando de medir el nivel de un líquido se trata.
+
+## Humedad superior al umbral y hay agua ##
+Cuando el sensor detecta que no es necesario regar y que además hay agua por si hiciese falta regar, en la pantalla se muestra el nivel de humedad detectado y un mensaje que informa de que se está midiendo. Además aparecerá un mensaje en la parte derecha de la pantalla en el que pone que el sistema se encuentra en standby, listo para funcionar en cuanto se requiera ("SIST. STBY").
+
+## Humedad superior al umbral y no hay agua ##
+Se indica que aunque no es necesario regar, habría que rellenar el depósito porque no queda suficiente agua para regar la próxima vez. Se indicará que es solo un aviso y no una alerta, que se reserva para cuando realmente es necesario regar y no hay agua para ello, como se verá a continuación. Se continua indicando el nivel de humedad de la maceta.
+
+## Humedad por debajo del umbral y hay suficiente agua para regar ##
+Se indica en la pantalla que se está regando y en lugar de SIST STBY (sistema en standby) aparecerá SIST ON (sistema encendido). Se continua indicando en la pantalla el nivel de humedad de la maceta mientras tanto.
+
+## Humedad por debajo del umbral y no hay agua en el depósito ##
+Se muestra en la pantalla una alerta y la humedad de la maceta. Al indicar que hay una alerta hace referencia a que se debería regar la maceta pero que o hay agua para ello. En cuanto se rellene el depósito se comenzará a regar inmediatamente.
+
+## Otros aspectos ##
+* En cualquier momento, cuando se esté regando, se puede cancelar la operación manualmente.
+* Desde que se termine de regar por cualquier motivo (petición manual, fin del temporizador, depósito sin agua) hay que esperar un tiempo hasta que se puede volver a regar (establecido en 5 segundos actualmente). De esta forma da tiempo a que el sensor detecte el agua que ha llegado a la maceta (puede tardar unos segundos en subir la lectura, especialmente si se tiene en cuenta que se calcula con la media de los últimos 5 segundos). También podría darse la circunstancia de que el usuario haya querido detener el sistema porque se haya soltado un tubo y se esté saliendo el agua, por lo que hay que darle tiempo para corregir la situación. En las pruebas, por comodidad y cuestiones de tiempo, se ha establecido el tiempo en 5 segundos, pero en la práctica debería ser un tiempo superior.
+* Cuando se detecte que no hay suficiente agua, el riego se interrumpe automáticamente en el momento, aunque no haya transcurrido el tiempo establecido, para garantizar que la bomba funciona siempre sumergida.
