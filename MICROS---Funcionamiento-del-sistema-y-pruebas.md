@@ -3,6 +3,8 @@ Cuando se inicia el sistema se muestra un mensaje en la pantalla dando la bienve
 Existen cuatro estados en los que puede estar el sistema que se repasan a continuación.
 Hay que tener en cuenta en línea generales que debe tenerse la precaución de que la bomba solo funcione con agua. Para ello hay un sensor que detecta cuando el nivel de agua queda por debajo de la bomba de agua. El sensor está programado de forma que se indican 4 niveles de agua (0-25%, 25-50%, 50-75% y 75-100%). Debe tenerse en cuenta que ni la precisión ni la sensibilidad de los sensores empleados es muy elevada cuando de medir el nivel de un líquido se trata.
 
+NOTA: aunque se puede llegar a apreciar como sale agua del tubo cuando la bomba está activa, se ha conectado en la misma regleta de enchufes que la bomba de agua una lámpara, que se ve en algunas imágenes si está encendida o apagada, de modo que se aprecia con mayor claridad cuando el sistema está funcionando y cuando no. (La placa controla un relé que está conectado en el cable de alimentación de la regleta, encendiendo o apagando los tres enchufes de la misma).
+
 ## Humedad superior al umbral y hay agua ##
 Cuando el sensor detecta que no es necesario regar y que además hay agua por si hiciese falta regar, en la pantalla se muestra el nivel de humedad detectado y un mensaje que informa de que se está midiendo. Además aparecerá un mensaje en la parte derecha de la pantalla en el que pone que el sistema se encuentra en standby, listo para funcionar en cuanto se requiera ("SIST. STBY").
 
