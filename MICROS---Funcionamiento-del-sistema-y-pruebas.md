@@ -8,6 +8,8 @@ Cuando el sensor detecta que no es necesario regar y que además hay agua por si
 
 ## Humedad superior al umbral y no hay agua ##
 Se indica que aunque no es necesario regar, habría que rellenar el depósito porque no queda suficiente agua para regar la próxima vez. Se indicará que es solo un aviso y no una alerta, que se reserva para cuando realmente es necesario regar y no hay agua para ello, como se verá a continuación. Se continua indicando el nivel de humedad de la maceta.
+![image](https://user-images.githubusercontent.com/60939695/210835787-1062acfb-f34a-4a29-92ef-a3f59051976d.png)
+
 
 ## Humedad por debajo del umbral y hay suficiente agua para regar ##
 Se indica en la pantalla que se está regando y en lugar de SIST STBY (sistema en standby) aparecerá SIST ON (sistema encendido). Se continua indicando en la pantalla el nivel de humedad de la maceta mientras tanto.
