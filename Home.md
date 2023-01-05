@@ -15,7 +15,6 @@ Todo ello se haría con la siguiente interfaz de usuario, que se representa simb
 ![Interfaz de usuario con botones](https://github.com/Adriang2211/Trabajo-SED-VHDL/blob/main/IMG_WIKI/Interfaz%20usuario%20con%20botones.png)
 
 # Resumen de algunos puntos clave #
-*ESTA PÁGINA PRINCIPAL TODAVÍA ESTÁ EN PROCESO DE ELABORACIÓN. SE DESTACAN TAN SOLO ALGUNOS ASPECTOS PRINCIPALES DEL PROYECTO.
 
 ## Máquina de estados ##
 Es la entidad que coordina el funcionamiento del sistema, activando y desactivando otras entidades y haciendo que en cada momento las entradas tengan distintas funcionalidades, puesto que el número de botones utilizados como entradas es limitado. El diagrama de estados es el siguiente:
