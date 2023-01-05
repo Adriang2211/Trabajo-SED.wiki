@@ -50,15 +50,16 @@ Estas son las funciones básicas del proyecto que se prevé implementar, sin per
 * Uso de una bomba de agua para el riego
 * Mostrar la información de interés en una pantalla LCD comunicada con la placa mediante protocolo I2C
 
-## Funcionalidades adicionales que podrían implementarse ##
-Otras funcionalidades que se podrían implementar en función del avance y necesidades del proyecto podrían ser:
-* Medición de la temperatura (si se considerase de interés)
-* Medición de la luminosidad ambiental (si se considerase de interés)
-* Conexión por bluetooth con un dispositivo móvil.
-
 ## Requisitos mínimos del proyecto ##
-Estas funcionalidades adicionales no afectan al desarrollo básico del proyecto y se pueden implementar con posterioridad. Las funcionalidades básicas del proyecto cumplen con los requisitos establecidos para el trabajo. A saber:
-* Uso de convertidores A/D (El sensor de humedad y de nivel de agua es analógico, también lo serían las resistencias LDR y el termómetro si se utilizasen finalmente).
-* Uso de comunicaciones serie (La pantalla se comunica por I2C. Si se utilizase bluetooth, la comunicación del módulo con la placa es UART).
-* Uso de interrupciones: previsiblemente serían utilizadas con el botón que acciona el riego manual y con el temporizador al menos.
-* Uso de temporizadores: regar transcurrido el tiempo deseado
+* Utilización de entradas y salidas: se emplea el pulsador de la placa, un display, un relé para el control de la bomba de agua y los sensores de humedad y nivel del agua.
+* Se utilizan interrupciones asociadas a dos temporizadores y al pulsador.
+* Temporizadores: se utilizan dos temporizadores que controlan el ritmo al que se refresca la pantalla, al que se guardan los datos de humedad para el cálculo de la media y también para el control del tiempo que permanece regando el sistema. En concreto son un temporizador básico para las dos primeras tareas indicadas y un temporizador de tipo "output compare" para el control del relé.
+* Uso de convertidor analógico digital para la lectura de los sensores de humedad del suelo y de nivel del depósito de agua.
+
+## Otras características no incluidas en los requisitos mínimos
+* Uso de DMA para pasar los datos leídos de los sensores a la memoria y poder trabajar con ellos en el resto del programa.
+* Uso del protocolo de comunicación serie I2C para la conexión de una pantalla LCD de 16 columnas y 2 filas.
+* Uso de sensores de humedad del suelo / nivel de agua.
+* Uso de un relé para el control de una regleta de enchufes de 220V AC a la que se conecta la bomba de agua.
+* Uso de una bomba de agua alimentada con corriente alterna a 220V.
+* Se ha construido la maqueta completa y se han grabado videos documentando el funcionamiento
