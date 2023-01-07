@@ -18,9 +18,9 @@ Se trata de un detector de flancos para el acondicionamiento de la señal de ent
 ## Arquitectura ##
 La arquitectura de esta entidad consiste en un registro de desplazamiento que va almacenando los tres últimos valores que ha tomado la señal de entrada, de manera que se puede comprobar si hay un flanco comparando el estado de la señal en los dos ciclos anteriores de reloj.
 
-signal sreg: std_logic_vector (2 downto 0); -- Se crea esta señal auxiliar
+`signal sreg: std_logic_vector (2 downto 0); -- Se crea esta señal auxiliar`
 
-process (Reset,CLK)
+`process (Reset,CLK)`
 
     begin
     if Reset='0' then
@@ -29,7 +29,7 @@ process (Reset,CLK)
         sreg<= sreg(1 downto 0) & sync_in;
     end if;
 
-end process;
+`end process;`
 
 
 
