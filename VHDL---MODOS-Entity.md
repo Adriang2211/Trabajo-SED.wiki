@@ -48,8 +48,9 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
        );
    end component;
 
+
 ### Señales ###
-Se han incluido estas dos deñales para trabajar de forma interna.
+Se han incluido estas dos señales para trabajar de forma interna.
    
      signal speed_level : unsigned (speed_width-1 downto 0);
         signal incl_level : unsigned (incl_width-1 downto 0); 
@@ -110,3 +111,5 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
     end process;
 
 ## Simulaciones ##
+![image](https://user-images.githubusercontent.com/119267937/211151741-f6207a80-b2c0-4c38-9435-d99399bb024c.png)
+
