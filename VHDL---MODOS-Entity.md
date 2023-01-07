@@ -34,7 +34,6 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
        Generic (
 
            out_width :positive ; 
-
            conversion: positive;
            maximo: positive
        );
@@ -113,12 +112,11 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
 ## Simulaciones ##
 ![image](https://user-images.githubusercontent.com/119267937/211151876-2a81c65f-8e57-4845-a98b-696b6b6643fe.png)
 Al igual que con el test bench de CRONO, a la vez que se comprueba el correcto funcionamiento de la entidad MODOS, también se comprueba la aplicación de INCREMENT.
-Aquí se puede ver cómo hasta que no se ponen a nivel alto tanto el reset como el enable, no importa qué botones se esten pulsando.
+Aquí se puede ver cómo hasta que no se ponen a nivel alto tanto el RESET como el ENABLE, no importa qué botones se esten pulsando.
 También se observa cómo los valores se quedan dentro de los límites establecidos. Observando que cuando se llega el mínimo, aunque se siga pulsando el botón de bajar los niveles no van a disminuir y lo mismo ocurre al alcanzar el máximo. Todas las salidas se actualizan con el flanco positivo del reloj.
-Si se pulsan los botones de UP y DOWN a la vez, ni se incrementa ni se disminuye de nivel.
-Se aprecia como las salidas en speed y speed_data (por ejemplo) coinciden, puesto que conversión se ha puesto igual a 1.
+Se aprecia como las salidas en SPEED y SPEED_DATA (por ejemplo) coinciden, puesto que conversion = 1.
 Cuando ENABLE = 0, los valores vuelven a 0 (la cinta se para y deja de estar inclinada, no importando las entradas que esten activas), sin embargo, los valores de velocidad e inclinación que tenía antes de la parada se guardan, por lo que al volver a activarlo se vuelve a como estaba y la cuenta sigue a partir de ahí. Es una parada de seguridad, tras la que se puede seguir con el programa.
 
 ![image](https://user-images.githubusercontent.com/119267937/211152253-d341b592-eff7-4cd5-9e13-17024d97fd31.png)
-Por otra parte, asi RESET = 0, los valores de velocidad vuelven a 0 pero esta vez, cuando se vuelve a activar si que se empieza la cuenta desde 0. Se trata del final del programa.
+Por otra parte, si RESET = 0, los valores de velocidad vuelven a 0 pero esta vez, cuando se vuelve a activar si que se empieza la cuenta desde 0. Se trata del final del programa.
 
