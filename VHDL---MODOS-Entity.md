@@ -29,7 +29,7 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
 * Incrementador (INCREMENT) : permite realizar el aumento y decremento de los niveles según los botones que se pulsen con un contador. Se controla el máximo y el mínimo y devuelve los niveles correspondientes en cada momento (realizando la conversión que fuera necesaria). 
 
    
-     component INCREMENT is 
+     `component INCREMENT is `
 
        Generic (
 
@@ -45,7 +45,7 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
            ENABLE     : in  STD_LOGIC;
            OUTP       : out UNSIGNED (out_width-1 downto 0)
        );
-   end component;
+   `end component;`
 
 
 ### Señales ###
