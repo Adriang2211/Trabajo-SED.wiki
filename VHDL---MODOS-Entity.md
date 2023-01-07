@@ -19,10 +19,13 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
         ENABLE     : in  STD_LOGIC; -- Chip enable
 
 ### Salidas ###
-        SPEED      : out UNSIGNED (speed_width-1 downto 0); -- Control del motor de velocidad, corresponde al nivel de velocidad activo
-        INCL       : out UNSIGNED (incl_width-1 downto 0) -- Control del motor de inclinación, corresponde al nivel de inclinación activo 
+        SPEED      : out STD_LOGIC_VECTOR (speed_width-1 downto 0); -- Control del motor de velocidad 
+        INCL       : out STD_LOGIC_VECTOR (incl_width-1 downto 0); -- Control del motor de inclinacion 
+        SPEED_DATA : out STD_LOGIC_VECTOR (speed_width-1 downto 0); -- Nivel de velocidad activo (dato para mostrar en pantalla)
+        INCL_DATA  : out STD_LOGIC_VECTOR (incl_width-1 downto 0) -- Nivel de inclinación activo (dato para mostrar en pantalla)
 
 ## Arquitectura ##
 
 ### Entidades empleadas ###
 * Incrementador (INCREMENT) : permite realizar el aumento y decremento de los niveles según los botones que se pulsen con un contador. Se controla el máximo y el mínimo y devuelve los niveles correspondientes en cada momento (realizando la conversión que fuera necesaria). 
+
