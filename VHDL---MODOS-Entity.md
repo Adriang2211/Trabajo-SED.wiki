@@ -25,7 +25,82 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
         INCL_DATA  : out STD_LOGIC_VECTOR (incl_width-1 downto 0) -- Nivel de inclinación activo (dato para mostrar en pantalla)
 
 ## Arquitectura ##
-
 ### Entidades empleadas ###
 * Incrementador (INCREMENT) : permite realizar el aumento y decremento de los niveles según los botones que se pulsen con un contador. Se controla el máximo y el mínimo y devuelve los niveles correspondientes en cada momento (realizando la conversión que fuera necesaria). 
 
+component INCREMENT is 
+    Generic (
+        out_width :positive ; 
+        conversion: positive;
+        maximo: positive
+    );
+    Port ( 
+        ENTRY_UP   : in  STD_LOGIC; --'1' equals +1
+        ENTRY_DOWN : in  STD_LOGIC; --'1' equals -1
+        CLK        : in  STD_LOGIC;
+        RESET      : in  STD_LOGIC;
+        ENABLE     : in  STD_LOGIC;
+        OUTP       : out UNSIGNED (out_width-1 downto 0)
+    );
+end component;
+
+### Señales ###
+Se han incluido estas dos deñales para trabajar de forma interna.
+    signal speed_level : unsigned (speed_width-1 downto 0);
+    signal incl_level : unsigned (incl_width-1 downto 0); 
+
+### Asignaciones a las entidades ###
+En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de velocidad como para los de inclinación. Por eso se han hecho dos instanciaciones.
+   velocidad : INCREMENT 
+    generic map (
+        out_width => speed_width,
+        conversion => conversion_speed,
+        maximo => max
+    )
+    port map (
+        ENTRY_UP => SPEED_UP,
+        ENTRY_DOWN => SPEED_DOWN,
+        CLK => CLK,
+        RESET => RESET,
+        ENABLE => ENABLE,
+        OUTP => speed_level
+    );
+        
+   inclinacion : INCREMENT 
+    generic map (
+        out_width => incl_width,
+        conversion => conversion_incl,
+        maximo => max
+    )
+    port map (
+        ENTRY_UP => INCL_UP,
+        ENTRY_DOWN => INCL_DOWN,
+        CLK => CLK,
+        RESET => RESET,
+        ENABLE => ENABLE,
+        OUTP => incl_level
+    );
+
+### Implementación ###
+    process (CLK)
+    begin
+    if rising_edge (CLK) then
+        if ENABLE = '1' then
+            SPEED_DATA <= STD_LOGIC_VECTOR(speed_level);
+            SPEED <= STD_LOGIC_VECTOR(speed_level / conversion_speed);
+        else 
+            SPEED_DATA <= (others => '0');
+            SPEED <= (others => '0');
+        end if;
+        
+        if ENABLE = '1' then
+            INCL_DATA <= STD_LOGIC_VECTOR(incl_level);
+            INCL <=STD_LOGIC_VECTOR(incl_level / conversion_incl);
+        else 
+            INCL_DATA <= (others => '0');
+            INCL <= (others => '0');
+        end if;
+    end if;
+    end process;
+
+## Simulaciones ##
