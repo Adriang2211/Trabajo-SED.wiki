@@ -52,7 +52,7 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
 Se han incluido estas dos señales para trabajar de forma interna.
    
      signal speed_level : unsigned (speed_width-1 downto 0);
-        signal incl_level : unsigned (incl_width-1 downto 0); 
+     signal incl_level : unsigned (incl_width-1 downto 0); 
 
 ### Asignaciones a las entidades ###
 En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de velocidad como para los de inclinación. Por eso se han hecho dos instanciaciones.
