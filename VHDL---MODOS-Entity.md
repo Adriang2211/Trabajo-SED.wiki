@@ -111,5 +111,5 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
     end process;
 
 ## Simulaciones ##
-![image](https://user-images.githubusercontent.com/119267937/211151741-f6207a80-b2c0-4c38-9435-d99399bb024c.png)
+![image](https://user-images.githubusercontent.com/119267937/211151821-a9456d8a-329c-4bf6-91c2-800a8f8b64bc.png)
 
