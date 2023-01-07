@@ -31,7 +31,7 @@ Por una parte se debe escribir la salida en binario, para lo cual hay que implem
 
 
     signal contador : integer := 0; -- Señal auxiliar
-begin
+
     process(CLK)
     begin
         if (RESET = '0') then
@@ -43,7 +43,6 @@ begin
             end if;
         end if;
     end process;
-
 
     asignacion_salida: process (CLK)
     begin
