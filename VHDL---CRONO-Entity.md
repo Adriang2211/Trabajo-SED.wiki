@@ -1,5 +1,5 @@
 # Entidad CRONO #
-La entidad Crono tiene como ibjetivo funcionar como un reloj que pueda realizar cuentas tanto ascendentes , hasta un máximo fijado por lo sparámetros genericos de su entidad o contar decreciendo el contador desde una carga asignada. La propia entidad , mediante el uso de componentes de otras entidades se encarga también del control de dicha configuración de carga.
+La entidad Crono tiene como ibjetivo funcionar como un reloj que pueda realizar cuentas tanto ascendentes , hasta un máximo fijado por los sparámetros genericos de su entidad o contar decreciendo el contador desde una carga asignada. La propia entidad , mediante el uso de componentes de otras entidades se encarga también del control de dicha configuración de carga.
 ## Generic ##
         in_time_width : positive := 7;
 Este valor es el ancho de datos de entrada, es decir de la carga.
