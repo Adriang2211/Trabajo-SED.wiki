@@ -27,3 +27,6 @@ Consiste en un contador cuyo valor se incrementa en una unidad en cada ciclo del
             end if;
         end if;
     end process;
+
+## Simulaciones ##
+![image](https://user-images.githubusercontent.com/119267937/211154051-736eaec3-0853-4f3c-a1a2-ed10552d0125.png)
