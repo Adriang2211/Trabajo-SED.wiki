@@ -30,3 +30,5 @@ Consiste en un contador cuyo valor se incrementa en una unidad en cada ciclo del
 
 ## Simulaciones ##
 ![image](https://user-images.githubusercontent.com/119267937/211154051-736eaec3-0853-4f3c-a1a2-ed10552d0125.png)
+Se trata de una entidad sencilla donde con un simple testbench se puede comprobar su funcionamiento.
+Se aprecia cómo cada 10 pulsos de reloj CLK_IN, se obtiene un pulso en CLK_OUT. Además, con el RESET se consigue reiniciar la cuenta de forma que una vez RESET = 1, se vuelven a empezar los 10 pulsos de CLK_IN necesarios para obtener uno de CLK_OUT.
