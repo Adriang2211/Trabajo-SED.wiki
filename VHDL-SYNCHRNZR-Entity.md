@@ -13,7 +13,7 @@ Debido al uso de pulsadores se puede producir un rebote, es decir, que al pulsar
        
 ## Arquitectura ##
 
-signal sreg: std_logic_vector (1 downto 0); -- Se crea esta señal auxiliar
+`signal sreg: std_logic_vector (1 downto 0); -- Se crea esta señal auxiliar`
 
     process (Reset,CLK)
     begin
@@ -23,6 +23,6 @@ signal sreg: std_logic_vector (1 downto 0); -- Se crea esta señal auxiliar
         SYNC_OUT <= sreg(1);
         sreg<= sreg(0) & async_in;
     end if;
-end process;
+`end process;`
 
 De esta forma, ante una entrada asíncrona, esta solo se introduce en el sistema al llegar el flanco ascendente del reloj.
