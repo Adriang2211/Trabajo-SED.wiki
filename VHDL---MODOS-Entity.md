@@ -87,7 +87,7 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
     if rising_edge (CLK) then
         if ENABLE = '1' then
             SPEED_DATA <= STD_LOGIC_VECTOR(speed_level);
-            SPEED <= STD_LOGIC_VECTOR(speed_level / conversion_speed);
+            SPEED <= STD_LOGIC_VECTOR(speed_level / conversion_speed); -- para poder trabajar con cualquier conversion
         else 
             SPEED_DATA <= (others => '0');
             SPEED <= (others => '0');
@@ -95,7 +95,7 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
         
         if ENABLE = '1' then
             INCL_DATA <= STD_LOGIC_VECTOR(incl_level);
-            INCL <=STD_LOGIC_VECTOR(incl_level / conversion_incl);
+            INCL <=STD_LOGIC_VECTOR(incl_level / conversion_incl); -- para poder trabajar con cualquier conversion
         else 
             INCL_DATA <= (others => '0');
             INCL <= (others => '0');
