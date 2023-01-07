@@ -112,6 +112,11 @@ En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de v
 
 ## Simulaciones ##
 ![image](https://user-images.githubusercontent.com/119267937/211151876-2a81c65f-8e57-4845-a98b-696b6b6643fe.png)
+Al igual que con el test bench de CRONO, a la vez que se comprueba el correcto funcionamiento de la entidad MODOS, también se comprueba la aplicación de INCREMENT.
+Aquí se puede ver cómo hasta que no se ponen a nivel alto tanto el reset como el enable, no importa qué botones se esten pulsando.
+También se observa cómo los valores se quedan dentro de los límites establecidos. Observando que cuando se llega el mínimo, aunque se siga pulsando el botón de bajar los niveles no van a disminuir y lo mismo ocurre al alcanzar el máximo.
+Se aprecia como las salidas en speed y speed_data (por ejemplo) coinciden, puesto que conversión se ha puesto igual a 1.
+Cuando pasa enable a nivel bajo, los valores vuelven a 0 (la cinta se para y deja de estar inclinada, no importando las entradas que esten activas), sin embargo, los valores de velocidad e inclinación que tenía antes de la parada se guardan, por lo que al volver a activarlo se vuelve a como estaba y la cuenta sigue a partir de ahí.
 
-![image](https://user-images.githubusercontent.com/119267937/211151821-a9456d8a-329c-4bf6-91c2-800a8f8b64bc.png)
-
+![image](https://user-images.githubusercontent.com/119267937/211152253-d341b592-eff7-4cd5-9e13-17024d97fd31.png)
+Por otra parte, al poner reset a nivel bajo, los valores de velocidad vuelven a 0 pero esta vez, cuando se vuelve a activar si que se empieza la cuenta desde 0.
