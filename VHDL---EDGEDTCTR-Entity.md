@@ -21,12 +21,14 @@ La arquitectura de esta entidad consiste en un registro de desplazamiento que va
 signal sreg: std_logic_vector (2 downto 0); -- Se crea esta señal auxiliar
 
 process (Reset,CLK)
+
     begin
     if Reset='0' then
         sreg<=(others=>'0');
     elsif rising_edge(CLK) then
         sreg<= sreg(1 downto 0) & sync_in;
     end if;
+
 end process;
 
 
