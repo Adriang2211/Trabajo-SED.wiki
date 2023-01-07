@@ -13,7 +13,7 @@ Debido al uso de pulsadores se puede producir un rebote, es decir, que al pulsar
        
 ## Arquitectura ##
 
-signal sreg: std_logic_vector (1 downto 0);
+signal sreg: std_logic_vector (1 downto 0); -- Se crea esta señal auxiliar
 
     process (Reset,CLK)
     begin
