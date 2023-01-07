@@ -30,7 +30,7 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
 
 component INCREMENT is 
     Generic (
-        out_width :positive ;
+        out_width :positive ; 
         conversion: positive;
         maximo: positive
     );
