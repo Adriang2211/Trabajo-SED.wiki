@@ -1,5 +1,5 @@
 # Introducción
-La funcion de esta entidad es incrementar una variable a cada entrada del sistema . Esta variable podrá ser incrementada en saltos fijados por sus genéricos.
+La función de esta entidad es incrementar una variable ante una entrada del sistema . Esta variable podrá ser incrementada o decrementada (según la entrada) entre unos valores mínimos y máximos y en saltos fijos (establecido en los genéricos).
 ## Generic
      Generic (
          out_width :positive; 
@@ -62,4 +62,4 @@ Asignacion a las salidas
 ## Simulación
 ![image](https://user-images.githubusercontent.com/60939695/210587348-891f7f1c-5226-4e2a-9df2-61c5404d864e.png)
 
-En los resultados de la simulación podemos observar como la el reset a nivel bajo implica que no se realiza ningun incremento y se fije a cero el valor de la salida. Una vez activado el nivel alto del reset la función del incremento de la carga se realizará con cada flanco de subida del reloj, siempre y cuando la señal de activación este a nivel lógico 1, al igual que el decremento, hasta llegar al máximo fijado, en este caso, 15.
+En los resultados de la simulación podemos observar como el reset a nivel bajo implica que no se realiza ningún incremento y se fija a 0 el valor de la salida. Una vez activado el nivel alto del reset, la función del incremento de la carga se realizará con cada flanco de subida del reloj, siempre y cuando la señal de activación este a nivel lógico 1, al igual que el decremento, hasta llegar al máximo fijado, en este caso, 15.
