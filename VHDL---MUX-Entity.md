@@ -28,6 +28,7 @@ Hay 8 entradas de datos del ancho que se indique en el genérico destinado a tal
 
 # Arquitectura #
 Se ha implementado una arquitectura de tipo DATAFLOW con un único with - select.
+
 with SEL select
         OUTPUT  <=  DATA_IN1 when "000",
                     DATA_IN2 when "001",
