@@ -64,3 +64,6 @@ También, como puede observarse cuando RESET se encuentra activo se ponen todas 
 Se muestra como se van seleccionando los displays de uno en uno. (En algunas de las imágenes aparecen dos iluminados por la velocidad a la que cambian. Este de hecho es el efecto que se quiere conseguir de cara al ojo humano).
 
 ## Simulaciones ##
+![image](https://user-images.githubusercontent.com/119267937/211174174-5d550ba8-f835-4472-ad3e-770f0c3442f2.png)
+Gracias al testbench se puede comprobar como cuando RESET = 0, no se encuentra ningún display seleccionado, por lo que UINT_SEL = 7 y BIN_SEL = ff.
+Sin embargo, una vez RESET = 1, a cada flanco ascendente del reloj se va seleccionando un display, empezando por 0 (en binario fe, puesto que se trata del primer display), hasta llegar al 7 (en binario 7f), desde donde vuelve otra vez a 0, empezando el ciclo de nuevo.
