@@ -50,30 +50,32 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
 
 ### Señales ###
 Se han incluido estas dos deñales para trabajar de forma interna.
-    signal speed_level : unsigned (speed_width-1 downto 0);
-    signal incl_level : unsigned (incl_width-1 downto 0); 
+   
+     signal speed_level : unsigned (speed_width-1 downto 0);
+        signal incl_level : unsigned (incl_width-1 downto 0); 
 
 ### Asignaciones a las entidades ###
 En esta entidad, se ha utilizado INCREMENT tanto para controlar los niveles de velocidad como para los de inclinación. Por eso se han hecho dos instanciaciones.
-   velocidad : INCREMENT 
-    generic map (
-        out_width => speed_width,
-        conversion => conversion_speed,
-        maximo => max
-    )
-    port map (
-        ENTRY_UP => SPEED_UP,
-        ENTRY_DOWN => SPEED_DOWN,
-        CLK => CLK,
-        RESET => RESET,
-        ENABLE => ENABLE,
-        OUTP => speed_level
-    );
+
+     velocidad : INCREMENT 
+      generic map (
+          out_width => speed_width,
+           conversion =>  conversion_speed,
+         maximo => max
+      )
+      port map (
+          ENTRY_UP => SPEED_UP,
+          ENTRY_DOWN => SPEED_DOWN,
+          CLK => CLK,
+          RESET => RESET,
+           ENABLE => ENABLE,
+          OUTP => speed_level
+      );
         
-   inclinacion : INCREMENT 
-    generic map (
-        out_width => incl_width,
-        conversion => conversion_incl,
+    inclinacion : INCREMENT 
+     generic map (
+         out_width => incl_width,
+         conversion => conversion_incl,
         maximo => max
     )
     port map (
