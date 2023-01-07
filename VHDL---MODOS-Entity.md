@@ -28,21 +28,21 @@ Esta entidad es la encargada de controlar el funcionamiento de los niveles de ve
 ### Entidades empleadas ###
 * Incrementador (INCREMENT) : permite realizar el aumento y decremento de los niveles según los botones que se pulsen con un contador. Se controla el máximo y el mínimo y devuelve los niveles correspondientes en cada momento (realizando la conversión que fuera necesaria). 
 
-`component INCREMENT is `
-    `Generic (`
-        `out_width :positive ; `
-        `conversion: positive;`
-        `maximo: positive`
-    `);`
-    `Port ( `
-        `ENTRY_UP   : in  STD_LOGIC; --'1' equals +1`
-        `ENTRY_DOWN : in  STD_LOGIC; --'1' equals -1`
-        `CLK        : in  STD_LOGIC;`
-        `RESET      : in  STD_LOGIC;`
-        `ENABLE     : in  STD_LOGIC;`
-        `OUTP       : out UNSIGNED (out_width-1 downto 0)`
-    `);`
-`end component;`
+component INCREMENT is 
+    Generic (
+        out_width :positive ;
+        conversion: positive;
+        maximo: positive
+    );
+    Port ( 
+        ENTRY_UP   : in  STD_LOGIC; --'1' equals +1
+        ENTRY_DOWN : in  STD_LOGIC; --'1' equals -1
+        CLK        : in  STD_LOGIC;
+        RESET      : in  STD_LOGIC;
+        ENABLE     : in  STD_LOGIC;
+        OUTP       : out UNSIGNED (out_width-1 downto 0)
+    );
+end component;
 
 ### Señales ###
 Se han incluido estas dos deñales para trabajar de forma interna.
