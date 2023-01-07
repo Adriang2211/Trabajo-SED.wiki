@@ -29,16 +29,31 @@ Se crea un contador interno que va aumentando en una unidad en cada ciclo de rel
 
 Por una parte se debe escribir la salida en binario, para lo cual hay que implementar un decodificador que active una de las ocho líneas que controlan los terminales comunes de los displays. Aunque podría hacerse en una entidad separada, dada la sencillez e inmediatez del código se implementa directamente aquí mediante un proceso:
 
-    asignacion_salida: process (CLK)
+
+    signal contador : integer := 0; -- Señal auxiliar
+begin
+    process(CLK)
     begin
+        if (RESET = '0') then
+            contador <= 0;
+        elsif rising_edge(CLK) then
+            contador <= contador + 1; -- Cada vez se va a selecionar un display (del 0 al 7)
+            if (contador >= DIGITS-1) then
+                contador <= 0;
+            end if;
+        end if;
+    end process;
+
+
+    asignacion_salida: process (CLK)
     begin
         if Reset='0' then
             BIN_SEL <= (others => '1');
             UINT_SEL <= (others=> '1');   
         elsif rising_edge (CLK) then
             BIN_SEL <= (others => '1');
-            BIN_SEL(contador) <= '0';
-            UINT_SEL <= std_logic_vector(to_unsigned(contador, DIGITS_RANGE));   
+            BIN_SEL(contador) <= '0'; -- Se pone a 0 el bit correspondiente al display seleccionado y los demas a 1
+            UINT_SEL <= std_logic_vector(to_unsigned(contador, DIGITS_RANGE)); -- Se convierte ese valor a bianrio
             end if;
         end process;
 
@@ -48,3 +63,5 @@ También, como puede observarse cuando RESET se encuentra activo se ponen todas 
 ## Funcionamiento de la selección de dígitos ##
 ![](https://github.com/Adriang2211/Trabajo-SED/blob/main/IMG_WIKI/Displays%20a%20camara%20lenta.png)
 Se muestra como se van seleccionando los displays de uno en uno. (En algunas de las imágenes aparecen dos iluminados por la velocidad a la que cambian. Este de hecho es el efecto que se quiere conseguir de cara al ojo humano).
+
+## Simulaciones ##
