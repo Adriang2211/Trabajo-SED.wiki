@@ -1,5 +1,5 @@
 # Entidad CRONO #
-La entidad Crono tiene como ibjetivo funcionar como un reloj que pueda realizar cuentas tanto ascendentes , hasta un máximo fijado por los parámetros genericos de su entidad o contar decreciendo el contador desde una carga asignada. La propia entidad , mediante el uso de componentes de otras entidades se encarga también del control de dicha configuración de carga.
+La entidad Crono tiene como objetivo funcionar como un reloj que pueda realizar cuentas tanto ascendentes , hasta un máximo fijado por los parámetros genericos de su entidad o contar decreciendo el contador desde una carga asignada. La propia entidad , mediante el uso de componentes de otras entidades se encarga también del control de dicha configuración de carga.
 ## Generic ##
         in_time_width : positive := 7;
 Este valor es el ancho de datos de entrada, es decir de la carga.
@@ -9,7 +9,7 @@ Este valor es el ancho de los datos de salida.
 
         divide: positive:= 100000000;
 
-Este valor es el encargado de fihar el valor para el cual el componente FREQ_DIV generará un flanco positivo , a partir de la señal de reloj propia de la placa de 100MHz.
+Este valor es el encargado de fijar el valor para el cual el componente FREQ_DIV generará un flanco positivo , a partir de la señal de reloj propia de la placa de 100MHz.
 
         conversion: positive:=30;
 
@@ -45,13 +45,13 @@ Chip enable en la configuracion
         LOAD_ENABLE:  IN STD_LOGIC; 
 WHEN '1' LOAD 
 ### Salidas ###
-        TIMES     : out UNSIGNED (out_time_width-1 downto 0);
+        TIMES     : out STD_LOGIC_VECTOR (out_time_width-1 downto 0);
 Salida del cronometro en segundos.
 
-        LOAD_OUT: out unsigned (in_time_width-1 downto 0);
+        LOAD_OUT: out STD_LOGIC_VECTOR (in_time_width-1 downto 0);
  Carga asíncrona.
 
-        ENDING: out std_logic  
+        ENDING: out STD_LOGIC  
 Flag de finalización de la cuenta, utilizado en la entidad de la máquina de estados
 
 ## Arquitectura
@@ -62,7 +62,7 @@ La arquitectura de la entidad se puede dividir en tres partes, la generación de
 Estas dos señales sirven para la carga, ya sea del componente de incremento y luego para la asignación dentro del process del propio CRONO
 
     signal count_i: unsigned(Times'range):=(others=>'0');
-Señal interna para la cuenta en segundos, qu eal final será asignada a la salida de la cuenta.
+Señal interna para la cuenta en segundos, que al final será asignada a la salida de la cuenta.
 
     signal clk_1_sec: std_logic ;
 Señal que funciona como salida del divisor de frecuencia y actúa como un pulso cada segundo
@@ -150,15 +150,15 @@ Estas variables son propias del process y se utilizan para asignaciones
               TIMES<=STD_LOGIC_VECTOR(count_i);
 
 ## Resultados simulaciones
-Se ha realizado un test bench para asegurar el correcto funcionamineto de la entidad. 
-La cuenta se activa siempre y cuando se den las conidiciones de CE= 1 ENABLE=1 y LOAD_Enable=0 y este activo uno de los dos modos de cuenta.
+Se ha realizado un test bench para asegurar el correcto funcionamiento de la entidad. 
+La cuenta se activa siempre y cuando se den las condiciones de CE= 1 ENABLE=1 y LOAD_Enable=0 y este activo uno de los dos modos de cuenta.
 
 ![image](https://user-images.githubusercontent.com/60939695/210584430-df2fbee2-3ddb-4789-893c-bdf9250dc8b9.png)
 
 Se observa como cuando se activa la cuenta negativa la arquitectura espera a que haya un ciclo del nuevo reloj para empezar a contar hacia a abajo desde la carga
 ![image](https://user-images.githubusercontent.com/60939695/210583127-f6f7f0bf-e28d-4ea5-abf7-56fa49e9e02b.png)
 
-Se comprueba también el correcto funcionamiento del componente increment ya que la carga se incrementa con cada entrada en la cantidad fijada. Si se activan las dos entradas a la cez la carga no se modifica.
+Se comprueba también el correcto funcionamiento del componente increment ya que la carga se incrementa con cada entrada en la cantidad fijada. Si se activan las dos entradas a la vez la carga no se modifica.
 
 ![image](https://user-images.githubusercontent.com/60939695/210584888-0e277105-2fe3-42fc-a58d-1f8a79c244ad.png)
 
