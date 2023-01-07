@@ -67,8 +67,6 @@ Señal interna para la cuenta en segundos, que al final será asignada a la sali
     signal clk_1_sec: std_logic ;
 Señal que funciona como salida del divisor de frecuencia y actúa como un pulso cada segundo
 
-    signal ending_i: std_logic;
-Señal de final para no trabajar implícitamente con una salida. Su valor se asigna a la salida   ENDING
 ### Configuración de la Carga
 La carga se configura mediante el uso de un component del tipo INCREMENT
 
@@ -91,14 +89,14 @@ La carga se configura mediante el uso de un component del tipo INCREMENT
 La configuración de la frecuencia para conseguir un flanco positivo cada segundo se consigue con el componente FREQ_ DIV
 
     component FREQ_DIV is
-      Generic(
+     Generic(
          DIVIDE  : positive := 10
      );
      Port ( 
          CLK_IN : in STD_LOGIC;
           RESET: in std_logic ;
          CLK_OUT : out STD_LOGIC
-         );
+     );
     end component;
 
 ### Cuenta ascendente y descendente
@@ -124,11 +122,10 @@ Estas variables son propias del process y se utilizan para asignaciones
                          count_i<=(count_i+1);
                              if count_i > maxi-1 then --debido a que count_i es una señal, la comprobación de final debe 
                                                      -- hacerse para un valor anterior ya que así para el siguiente periodo ya valdrá 0
-                                                     -- si esta fuese una variable, la cndición de final sería la normal
-                                 
-                                 count_i<=maxi;
-                                
+                                                     -- si esta fuese una variable, la condicion de final sería la normal                            
+                                 count_i<=maxi;   
                              end if;
+
                      ELSIF UP_NDOWN='0' and final='0' THEN  --CONTADO HACIA ABAJO
                         load_i<=load_i-1;
                         count_i<=load_i;
@@ -136,14 +133,11 @@ Estas variables son propias del process y se utilizan para asignaciones
                                                     -- hacerse para un valor anterior ya que así para el siguiente periodo ya valdrá 0
                                  final:='1';
                              end if;
-                      
-                       END IF; 
-                    end if; 
-                    END IF;
-                 END IF;
-                 ending<=final;
-             
-              
+                        end if; 
+                     end if; 
+                   end if;
+                 end if;
+            ending<=final; 
      end process;
 
               LOAD_OUT<=STD_LOGIC_VECTOR(LOAD);   
