@@ -35,26 +35,27 @@ Para seguir una estructura de diseño Top-Bottom, se crea una entidad global de 
 
 ## Arquitectura
 Señales auxiliares:
-signal synch_to_edge: std_logic_vector(button_width-1 downto 0); 
-    signal edge_to_comp: std_logic_vector(button_width-1 downto 0); 
-    signal S_TIME_FIN: std_logic ;
-    signal S_UP_NDOWN:std_logic ;
-    signal S_EN_MODOS:std_logic;
-    signal S_LOAD_EN_TIME: std_logic ;
-    signal S_COUNT_EN_TIME: std_logic;
-    signal S_CRONO_EN_TIME: std_logic ;
-    signal S_MUX_SEL:std_logic ;
-    signal TIMES_TO_MUX:std_logic_vector(out_time_width-1 downto 0);
-    signal LOAD_TO_MUX: std_logic_vector(out_time_width-1 downto 0);
-    signal SPEED_TO_DISP:std_logic_vector(speed_width-1 downto 0);
-    signal INCL_TO_DISP:std_logic_vector(incl_width-1 downto 0);
-    signal MUX_TO_DISP:std_logic_vector(out_time_width-1 downto 0);
+`signal synch_to_edge: std_logic_vector(button_width-1 downto 0); `
+    `signal edge_to_comp: std_logic_vector(button_width-1 downto 0); `
+    `signal S_TIME_FIN: std_logic ;`
+    `signal S_UP_NDOWN:std_logic ;`
+    `signal S_EN_MODOS:std_logic;`
+    `signal S_LOAD_EN_TIME: std_logic ;`
+    `signal S_COUNT_EN_TIME: std_logic;`
+    `signal S_CRONO_EN_TIME: std_logic ;`
+    `signal S_MUX_SEL:std_logic ;`
+    `signal TIMES_TO_MUX:std_logic_vector(out_time_width-1 downto 0);`
+    `signal LOAD_TO_MUX: std_logic_vector(out_time_width-1 downto 0);`
+    `signal SPEED_TO_DISP:std_logic_vector(speed_width-1 downto 0);`
+    `signal INCL_TO_DISP:std_logic_vector(incl_width-1 downto 0);`
+    `signal MUX_TO_DISP:std_logic_vector(out_time_width-1 downto 0);`
 
 
 En esta entidad se llaman y asocian todas las entidades más sencillas, por lo que en la arquitectura de tipo estructural se crean componentes para las siguientes entidades:
 * SYNCHRNZR
 
 synchs: for i in 0 to button_width-1 generate
+
             synch: SYNCHRNZR 
                 PORT map(
                     CLK =>CLK,
@@ -67,6 +68,7 @@ synchs: for i in 0 to button_width-1 generate
 * EDGEDTCTR
 
 edges: for i in 0 to button_width-1 generate
+
             edge: EDGEDTCTR 
                 PORT map(
                     CLK =>CLK,
@@ -79,6 +81,7 @@ edges: for i in 0 to button_width-1 generate
 * FSM
 
 FSM_C: FSM
+
         PORT MAP(
                 TIME_FIN      =>S_TIME_FIN, -- Se ha acabado el tiempo
                 START         =>START, -- Switch para pasar a funcionamiento
@@ -100,6 +103,7 @@ FSM_C: FSM
 * CRONO
 
 CRONO_C: CRONO
+
        Generic  Map(
             in_time_width => in_time_width, -- Ancho para minutos
             out_time_width => out_time_width,
@@ -125,6 +129,7 @@ CRONO_C: CRONO
 * MUX2A1
 
 MUX_C: MUX2A1
+
     Generic map(
         width =>   out_time_width
         )
@@ -139,6 +144,7 @@ MUX_C: MUX2A1
 * MODOS
 
 MODOS_C: MODOS
+
       Generic Map(
         speed_width => speed_width,
         incl_width  => incl_width,
