@@ -11,6 +11,7 @@ Esta entidad se utiliza para convertir los valores con los que se trabaja (en bi
 
 ## Arquitectura ##
 process (clk)
+
         variable decenas    : unsigned (DATA_IN'range);
         variable unidades   : unsigned (DATA_IN'range);
         variable entrada    : unsigned (DATA_IN'range);
@@ -21,7 +22,8 @@ process (clk)
             unidades := entrada mod 10;
             BCD1 <= std_logic_vector(decenas(3 downto 0));
             BCD2 <= std_logic_vector(unidades(3 downto 0));  
-        end if;  
+        end if; 
+ 
 end process;
 
 
