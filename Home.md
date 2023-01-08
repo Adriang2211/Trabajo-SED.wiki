@@ -48,6 +48,7 @@ El proyecto elegido para implementar con el microcontrolador STM32F411 es un sis
 Estas son las funciones básicas del proyecto que se prevé implementar, sin perjuicio de que se pudieran añadir algunas de las funcionalidades adicionales contempladas más abajo.
 * Medir la humedad de una maceta para decidir si la planta necesita riego
 * Programar un riego a una hora del día determinada
+* Permitir un riego manual
 * Medir el nivel de agua del depósito
 * Uso de una bomba de agua para el riego
 * Mostrar la información de interés en una pantalla LCD comunicada con la placa mediante protocolo I2C
