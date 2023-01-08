@@ -13,7 +13,7 @@ Salidas para el control de los displays de 7 segmentos. De nuevo no se utiliza u
 ## Arquitectura ##
 Es una arquitectura de tipo DATAFLOW. Tan solo consiste en una condición implementada con with-select. En función de la entrada en BCD se traduce a los segmentos del display que se tienen que iluminar. Las salidas son a nivel bajo.
 
-WITH code SELECT
+`WITH code SELECT`
 
         led <=  "0000001" WHEN "0000",
                 "1001111" WHEN "0001",
