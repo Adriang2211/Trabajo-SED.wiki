@@ -1,5 +1,5 @@
 # Pruebas de funcionamiento del trabajo de microcontroladores #
-Cuando se inicia el sistema se muestra un mensaje en la pantalla dando la bienvenida y un segundo más tarde comienza el bucle de ejecución del programa.
+Cuando se inicia el sistema se muestra un mensaje en la pantalla dando la bienvenida y un segundo más tarde pide que introduzcas la hora actual y si quieres la hora de regado. Luego comienza el bucle de ejecución del programa.
 Existen cuatro estados en los que puede estar el sistema que se repasan a continuación.
 Hay que tener en cuenta en línea generales que debe tenerse la precaución de que la bomba solo funcione con agua. Para ello hay un sensor que detecta cuando el nivel de agua queda por debajo de la bomba de agua. El sensor está programado de forma que se indican 4 niveles de agua (0-25%, 25-50%, 50-75% y 75-100%). Debe tenerse en cuenta que ni la precisión ni la sensibilidad de los sensores empleados es muy elevada cuando de medir el nivel de un líquido se trata.
 
