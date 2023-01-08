@@ -29,8 +29,121 @@ Es la máquina de estados que coordina el funcionamiento del sistema.
 
 Los estados que forman parte de esta máquina de estados son los siguientes:
 * Reposo: la máquina acaba de encenderse o resetearse. Desde este estado se pasa a la configuración pulsando el botón derecho.
-* Configuración: en este estado el usuario debe configurar mediante dos botones el tiempo que desea que funcione la cinta de correr. Existen dos posibilidades para pasar de este estado a los siguientes: que se haya configurado un tiempo mayor que cero o que no se haya configurado ningún tiempo. Si no se ha configurado ningún tiempo, se pasa al estado de cuenta hacia arriba. Si se ha configurado algún tiempo entonces será una cuenta atrás. Sea como sea, se pasa a los respectivos estados READY de cada modo de funcionameinto.
-* Listo (Ready): el sistema está configurado y listo para comenzar a funcionar cuando se pulse START.
-* Funcionando: como se ha mencionado anteriormente, puede estar funcionando con una cuenta atrás de tiempo o con una cuenta hacia arriba. En ambos casos, mientras la máquina está en este estado, se puede configurar la velocidad de la cinta y su inclinación. En cualquier momento deja de funcionar si se desactiva START.
+* Configuración: en este estado el usuario puede configurar mediante los botones superior e inferior el tiempo que desea que funcione la cinta de correr. Una vez haya terminado de configurar el tiempo, se pasa a configuración_ok pulsando el botón derecho.
+* Configuacion_ok: en este paso se tiene que elegir si se desea funcionar con un tiempo ascendente pulsando el botón superior (desde 0 hasta que se desee parar) o si se quiere funcionar con un tiempo descendente pulsando el botón inferior (desde el tiempo introducido anteriormente hasta 0). Si se pulsa el botón izquierdo, se vuelve a configuración (puede volver a configurar el tiempo deseado), mientras que si pulsa el botón derecho se pasa a ready.
+* Listo (Ready): cada modo de funcionamiento tiene el suyo. El sistema está configurado y listo para comenzar a funcionar cuando se active START con el interruptor. Una vez más si se pulsa el botón izquierdo se vuelve a configuración.
+* Funcionando: como se ha mencionado anteriormente, puede estar funcionando con una cuenta atrás de tiempo o con una cuenta hacia arriba. En ambos casos, mientras la máquina está en este estado, se puede configurar la velocidad de la cinta (subir de nivel con el botón superior y bajar con el inferior) y su inclinación (subir de nivel con el botón derecho y bajar con el izquierdo). En cualquier momento deja de funcionar si se desactiva START.
 
-La máquina de estados es la encargada de ir haciendo funcionar unas entidades u otras, de manera que en función del estado en el que se encuentre, el funcionamiento del sistema es completamente distinto (por ejemplo: los botones realizan distintas acciones en función del contexto).
+La máquina de estados es la encargada de ir haciendo funcionar unas entidades u otras, de manera que en función del estado en el que se encuentre, el funcionamiento del sistema es completamente distinto (por ejemplo: los botones realizan distintas acciones en función del contexto). Por eso es muy importante su correcta configuración.
+
+### Control de estados ###
+
+ state_reg: process (CLK, RESET)
+
+    begin
+        if RESET = '0' then
+            EstadoActual <= REPOSO;
+        elsif rising_edge (CLK) then
+            EstadoActual <= EstadoSiguiente;
+        end if;
+    end process state_reg;
+    
+### Decodificador del estado siguiente ###
+
+    next_state_dec: process ( EstadoActual, TIME_FIN, START, BUTTON_CONFIG, BUTTON_BACK, BUTTON_UP, BUTTON_DOWN)
+
+    begin
+        EstadoSiguiente <= EstadoActual;
+        case (EstadoActual) is
+            when REPOSO =>
+                if BUTTON_CONFIG = '1' then
+                    EstadoSiguiente <= CONFIG;
+                end if;
+            when CONFIG =>
+                if BUTTON_CONFIG = '1' then
+                    EstadoSiguiente <= CONFIG_OK;
+                end if;
+            when CONFIG_OK =>
+                if BUTTON_UP = '1' then
+                    EstadoSiguiente <= READY_UP;
+                elsif BUTTON_DOWN = '1' then
+                    EstadoSiguiente <= READY_DOWN;
+                elsif BUTTON_BACK = '1' then
+                    EstadoSiguiente <= CONFIG;
+                end if;
+            when READY_UP =>
+                if START = '1' then
+                    EstadoSiguiente <= FUNCIONA_UP;
+                elsif BUTTON_BACK = '1' then
+                    EstadoSiguiente <= CONFIG;
+                end if;
+            when FUNCIONA_UP =>
+                if START = '0' then
+                    EstadoSiguiente <= READY_UP;
+                end if;
+            when READY_DOWN =>
+                if START = '1' then
+                    EstadoSiguiente <= FUNCIONA_DOWN;
+                elsif BUTTON_BACK = '1' then
+                    EstadoSiguiente <= CONFIG;
+                end if;
+            when FUNCIONA_DOWN =>
+                if START = '0' then
+                    EstadoSiguiente <= READY_DOWN;
+                elsif TIME_FIN = '1' then
+                    EstadoSiguiente <= CONFIG;
+                end if;      
+        end case;                
+    end process next_state_dec;
+ 
+### Decodificador de salidas ###
+
+    output_dec : process (EstadoActual)
+
+    begin
+    leds<= (others =>'0');
+        UP_NDOWN <= '0';   
+        EN_MODOS <= '0';   
+        LOAD_EN_TIME <= '0';  
+        COUNT_EN_TIME <= '0'; 
+        CRONO_EN_TIME <= '0'; 
+        MUX_SEL <= '0'; 
+        case EstadoActual is
+            when CONFIG =>
+                CRONO_EN_TIME <= '1';
+                leds(0)<='1';
+               LOAD_EN_TIME <= '1';-- CAMBIO CAMBIO CAMBIO CAMBIO 
+            when CONFIG_OK =>
+            leds(1)<='1';
+                CRONO_EN_TIME <= '1';
+             --   LOAD_EN_TIME <= '1';
+            when READY_UP => 
+            leds(2)<='1';
+                MUX_SEL <= '1';
+            when FUNCIONA_UP =>
+            leds(3)<='1';
+                MUX_SEL <= '1';
+                EN_MODOS <= '1';
+                UP_NDOWN <= '1';
+                CRONO_EN_TIME <= '1';
+                COUNT_EN_TIME <= '1';
+            when READY_DOWN => 
+            leds(4)<='1';
+                MUX_SEL <= '1';
+            when FUNCIONA_DOWN =>
+            leds(5)<='1';
+                MUX_SEL <= '1';
+                EN_MODOS <= '1';
+                UP_NDOWN <= '0';
+                CRONO_EN_TIME <= '1';
+                COUNT_EN_TIME <= '1';
+            when others =>
+            leds(6)<='1';
+                UP_NDOWN <= '0';   
+                EN_MODOS <= '0';   
+                LOAD_EN_TIME <= '0';  
+                COUNT_EN_TIME <= '0'; 
+                CRONO_EN_TIME <= '0'; 
+                MUX_SEL <= '0'; 
+        end case;
+    end process output_dec;
