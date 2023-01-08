@@ -1,4 +1,4 @@
-# Decodificador de BCD a 7 segementos (DCDR7SEG) #
+# Decodificador de BCD a 7 segmentos (DCDR7SEG) #
 Se trata de un decodificador de BCD a 7 segmentos como los empleados en el laboratorio de la asignatura. La implementación en Hardware consiste simplemente en un decodificador. Esta entidad no tiene ninguna función adicional.
 
 Al tratarse de un decodificador cuya lógica es completamente combinacional, sin ningún elemento de memoria, se puede implementar sin señal de reloj, siendo por lo tanto una entidad asíncrona.
