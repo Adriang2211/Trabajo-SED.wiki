@@ -24,6 +24,9 @@ Se indica en la pantalla que se está regando y en lugar de SIST STBY (sistema e
 
 ## Humedad por debajo del umbral y no hay agua en el depósito ##
 Se muestra en la pantalla una alerta y la humedad de la maceta. Al indicar que hay una alerta hace referencia a que se debería regar la maceta pero que no hay agua para ello. En cuanto se rellene el depósito se comenzará a regar inmediatamente.
+![Imagen de WhatsApp 2023-01-08 a las 22 04 50](https://user-images.githubusercontent.com/119267937/211219052-62c3bd7a-598c-48dc-b98d-227a1648ea2d.jpg)
+
+
 
 ## Otros aspectos ##
 * Con el temporizador TIM1 se ha configurado que el tiempo de regado sea de 5 segundos para la prueba del trabajo, aunque en la vida real se debería dejar más tiempo. De esta forma, una vez se activa la salida, si no se pulsa el botón antes, esta se desactiva a los 5 segundos, dejando de regar.
