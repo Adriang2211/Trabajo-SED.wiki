@@ -6,6 +6,8 @@ Estos sensores miden la diferencia de resistencia entre los electrodos. Si está
 En primer lugar hay que realizar la conversión Analógico-Digital con la función:
 `void HAL_ADC_ConvCpltCallback (ADC_HandleTypeDef * hadc)`
 
+Al estar usando dos canales de conversión analógica digital se ha optado por utilizar DMA . De esta manera se consigue que el tratamiento de la conversión no ocupe tiempo de procesamiento del microprocesador. El DMA se configura de manera que se comuniquen los periféricos con la memoria, en este caso siendo los periféricos los dos sensores de humedad. En el código del programa se inicia la conversión DMA, indicando que dicha conversión se vuelque en un buffer, el cual ya será asignado una vez acabada la conversión en las variables correspondientes.
+
 Así, posteriormente se puede detectar el nivel agua en el depósito: interesándonos si el valor medido por el sensor es 0 (no queda agua suficiente para el correcto funcionamiento de la bomba) o superior. Función: `detec_lvl`
 
 Por otra parte, se calcula el porcentaje de humedad que detecta el sensor de la tierra, convirtiendo los valores de 0 a 4095 a porcentaje. Aunque para un valor menor de 1000 se ha establecido que el porcentaje de humedad que se mostrará será 0% por ajuste empírico. Función: `humedad`
