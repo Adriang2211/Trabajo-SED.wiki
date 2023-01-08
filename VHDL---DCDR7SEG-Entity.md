@@ -12,3 +12,17 @@ Entrada en BCD. Tiene un ancho de 4 bits fijo, es decir, no se emplea un genéri
 Salidas para el control de los displays de 7 segmentos. De nuevo no se utiliza un genérico para el ancho del vector porque el valor es siempre el mismo.
 ## Arquitectura ##
 Es una arquitectura de tipo DATAFLOW. Tan solo consiste en una condición implementada con with-select. En función de la entrada en BCD se traduce a los segmentos del display que se tienen que iluminar. Las salidas son a nivel bajo.
+
+WITH code SELECT
+
+        led <=  "0000001" WHEN "0000",
+                "1001111" WHEN "0001",
+                "0010010" WHEN "0010",
+                "0000110" WHEN "0011",
+                "1001100" WHEN "0100",
+                "0100100" WHEN "0101",
+                "0100000" WHEN "0110",
+                "0001111" WHEN "0111",
+                "0000000" WHEN "1000",
+                "0000100" WHEN "1001",
+                "1111110" WHEN others;
