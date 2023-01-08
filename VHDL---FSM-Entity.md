@@ -2,7 +2,6 @@
 Es la máquina de estados que coordina el funcionamiento del sistema.
 
 ![Esquema sin salidas de la máquina de estados](https://github.com/Adriang2211/Trabajo-SED-VHDL/blob/main/IMG_WIKI/M%C3%A1quina%20de%20estados%20-%20sin%20salidas.jpg)
-## Generic ##
 
 ## Ports ##
 ### Entradas ###
@@ -11,15 +10,20 @@ Es la máquina de estados que coordina el funcionamiento del sistema.
         START          : in  STD_LOGIC; -- Switch para pasar a funcionamiento
         BUTTON_CONFIG  : in  STD_LOGIC; -- Boton para pasar a configuracion y ready
         BUTTON_BACK    : in  STD_LOGIC; -- Boton para volver a la configuracion
+        BUTTON_UP      : in  STD_LOGIC; -- Boton para seleccionar cuenta hacia arriba
+        BUTTON_DOWN    : in  STD_LOGIC; -- Boton para seleccionar cuenta hacia abajo
         RESET          : in  STD_LOGIC; -- Reset asincrono
         CLK            : in  STD_LOGIC; -- Señal de reloj
 
-### Salidas ###
 
+### Salidas ###
         UP_NDOWN       : out STD_LOGIC; -- Habilitar cuenta hacia arriba o hacia abajo (salida negada)
-        EN_SPEED       : out STD_LOGIC; -- Habilitar configuracion de velocidad
-        EN_INCL        : out STD_LOGIC; --  Habilitar configuracion de inclinacion
-        EN_TIME_CONFIG : out STD_LOGIC -- Habilitar configuracion de tiempo  
+        EN_MODOS       : out STD_LOGIC; -- Habilitar configuracion de velocidad e inclinacion
+        LOAD_EN_TIME   : out STD_LOGIC; -- Habilitar configuracion de tiempo   
+        COUNT_EN_TIME  : out STD_LOGIC; -- Habilitar la cuenta
+        CRONO_EN_TIME  : out STD_LOGIC; -- Habilitar CRONO
+        MUX_SEL        : out STD_LOGIC;-- Seleccionar o que se visualiza en los displays  
+        leds           : out std_logic_vector(6 downto 0)
 
 ## Arquitectura y funcionamiento ##
 
