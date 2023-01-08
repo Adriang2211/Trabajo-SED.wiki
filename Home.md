@@ -52,6 +52,7 @@ Estas son las funciones básicas del proyecto que se prevé implementar, sin per
 * Medir el nivel de agua del depósito
 * Uso de una bomba de agua para el riego
 * Mostrar la información de interés en una pantalla LCD comunicada con la placa mediante protocolo I2C
+* Configurar la hora actual y programar las horas a las que se quiere que se riegue la planta, independientemente de la información de los sensores.
 
 ## Requisitos mínimos del proyecto ##
 * Utilización de entradas y salidas: se emplea el pulsador de la placa, un display, un relé para el control de la bomba de agua y los sensores de humedad y nivel del agua.
