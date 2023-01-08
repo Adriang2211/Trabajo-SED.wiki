@@ -38,7 +38,8 @@ La máquina de estados es la encargada de ir haciendo funcionar unas entidades u
 
 ### Control de estados ###
 
- state_reg: process (CLK, RESET)
+` state_reg: process (CLK, RESET)`
+
     begin
         if RESET = '0' then
             EstadoActual <= REPOSO;
