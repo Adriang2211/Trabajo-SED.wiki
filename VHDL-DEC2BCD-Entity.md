@@ -10,7 +10,8 @@ Esta entidad se utiliza para convertir los valores con los que se trabaja (en bi
         BCD2    : out std_logic_vector(3 downto 0)  -- Unidades   
 
 ## Arquitectura ##
-process (clk)
+A partir de la entrada, se calculan las decenas dividiendo dicho número entre 10, y las unidades con el módulo de 10 de este. Así, luego cada valor se asigna a una salida.
+`process (clk)`
 
         variable decenas    : unsigned (DATA_IN'range);
         variable unidades   : unsigned (DATA_IN'range);
@@ -24,7 +25,7 @@ process (clk)
             BCD2 <= std_logic_vector(unidades(3 downto 0));  
         end if; 
  
-end process;
+`end process;`
 
 
 ## Simulaciones ##
