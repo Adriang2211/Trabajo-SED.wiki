@@ -17,9 +17,6 @@ process (clk)
     begin
         if rising_edge(CLK) then
             entrada := unsigned(DATA_IN);
-            if (entrada > 99) then -- No se puede representar, se convierte en 99
-                entrada := (others => '1');
-            end if;
             decenas := entrada/10;
             unidades := entrada mod 10;
             BCD1 <= std_logic_vector(decenas(3 downto 0));
@@ -30,4 +27,5 @@ end process;
 
 ## Simulaciones ##
 
-![image](https://user-images.githubusercontent.com/119267937/211175968-16a9de38-eb6b-45e1-921c-7cb6e3cb6be1.png)
+![image](https://user-images.githubusercontent.com/119267937/211176718-2aa575b5-0c38-4390-87d8-a1fc411be205.png)
+En el testbech se observa como ante una entrada en binario de 7 bits, se obtiene su resultado en dos salidas: una que contiene las decenas de dicho número en decimal y la otra con las unidades.
