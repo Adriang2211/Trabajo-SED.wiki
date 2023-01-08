@@ -38,3 +38,7 @@ El tamaño de las entradas no es el mismo que el tamaño de las salidas, por lo 
 
         MIN <= std_logic_vector(iminutos(6 downto 0));
         SEC <= std_logic_vector(isegundos(6 downto 0));
+
+## Simulaciones ##
+![image](https://user-images.githubusercontent.com/119267937/211177387-1f228ff0-492d-465c-aff5-029964464442.png)
+A partir del testbench se puede observar cómo ante una entrada en segundos, te devuelve el valor convertido a minutos con sus segundos correspondientes. Así cada parte se asigna a una salida, que más tarde (con las conversiones necesarias de unidades y decenas) se podrá mostrar en el display en el formato de un reloj de minutos:segundos.
