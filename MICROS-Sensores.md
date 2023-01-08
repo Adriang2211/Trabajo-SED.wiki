@@ -1,4 +1,6 @@
 Se va a trabajar con dos sensores de humedad analógicos, uno situado en el depósito de agua para medir el nivel y el otro en la tierra para medir la humedad de esta.
+![Imagen de WhatsApp 2023-01-08 a las 21 46 37](https://user-images.githubusercontent.com/119267937/211218324-323a2322-0f31-4845-91ed-66ac9ec138e0.jpg)
+
 Estos sensores miden la diferencia de resistencia entre los electrodos. Si están en tierra mojada o sumergidos dan el máximo valor posible porque está ocurriendo un cortocircuito. Así, cuanto más seca esté la tierra o cuanto menos sumergido esté el sensor, más resistencia habrá y por lo tanto el valor medido por el sensor será menor.
 En primer lugar hay que realizar la conversión Analógico-Digital con la función:
 void HAL_ADC_ConvCpltCallback (ADC_HandleTypeDef * hadc)
