@@ -5,6 +5,7 @@ A continuación, te da la opción de poner la hora actual (si no la pones tomar�
 
 *Nota: trabajar despacio puesto que la velocidad de actualización de la pantalla puede ser lenta en comparación con la velocidad a la que se puede pulsar el botón.
 * Primero te permite ajustar la hora (va aumentando en uno cada vez que se pulsa el botón y si se llega a 23 vuelve a 00). Si se está más de 5 segundos sin tocar el botón se pasa automáticamente al siguiente paso.
+![actual_hora](https://user-images.githubusercontent.com/119267937/211221353-7aed333a-d2cf-4228-b8c5-bf6133ede487.jpg)
 
 * Tras los 5 segundos de espera te permite ajustar los minutos. Igual que antes, va aumentando en uno cada vez que se pulsa el botón y cuando se está más de 5 segundos sin tocar el botón se pasa automáticamente al siguiente paso.
 
@@ -17,6 +18,7 @@ Esto es posible ya que la variable correspondiente a la hora de regado se ha ini
 
 ## Código ##
 Esto se ha conseguido primero situando dentro del main y antes del while unos contadores y unas configuraciones de pantalla como las mostradas a continuación:
+
   counter = HAL_GetTick();
     while (!OK_hour){// Set hora
   	  if (flag_boton){//Se incrementa 1 hora cada vez que se pulsa el boton
@@ -42,6 +44,7 @@ Esto se ha conseguido primero situando dentro del main y antes del while unos co
     	strcat(texto_pantalla, ":00           ");
 
 Por otra parte, ya dentro del while se ha programado el conteo del tiempo para crear un reloj a partir de la hora actual indicada, a partir de HAL_GetTick():
+
 //Conteo de tiempo
 	  count_second = ((HAL_GetTick()-counter) * 0.001);
 	  count_minute = ((HAL_GetTick()-counter) / 60000);
