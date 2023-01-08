@@ -49,6 +49,7 @@ Para lo anterior, la frecuencia de funcionamiento puede ser mucho menor de 100MH
 
 ### Entidades empleadas ###
 Señales:
+
 `    signal dig_sel2decod_and_mux    : std_logic_vector (digits_range-1 downto 0);`
 
     `signal mux2dcdr         : std_logic_vector(3 downto 0); --Ancho fijo puesto que es BCD siempre`
