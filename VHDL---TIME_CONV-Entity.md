@@ -27,6 +27,8 @@ La arquitectura internamente va a utilizar tres variables.
         variable isegundos  : unsigned (DATA_IN'range);
 Lo primero que se debe hacer con los datos de entrada es convertirlos a formato `unsigned` para poder realizar operaciones matemáticas con ellos.
         `entrada := unsigned(DATA_in);`
+
+
 Una vez hecha esta conversión se pueden realizar las operaciones clave para el funcionamiento de la arquitectura:
 
         iminutos := entrada/60;
