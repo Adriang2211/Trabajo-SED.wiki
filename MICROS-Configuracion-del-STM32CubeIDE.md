@@ -13,6 +13,7 @@ Lo primero a realizar es la configuración del STM32CubeIDE. Se necesitan:
 ![image](https://user-images.githubusercontent.com/119267937/211216760-baf47650-7de0-41b0-88b0-ba9ebaccf0f2.png)
 - ADC1 Global Interrupt enabled
 
+
 ![image](https://user-images.githubusercontent.com/119267937/211216816-d51dcabc-0f2b-45d9-a6bc-4c03815a145e.png)
 Para el TIM 1 del tipo Output Compare se ha configurado, para un reloj de 50MHz:
 - Prescaler = 49999
