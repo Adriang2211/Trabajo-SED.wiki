@@ -59,7 +59,18 @@ En las siguientes imágenes a "cámara lenta" se puede apreciar como se van ilum
 ![](https://github.com/Adriang2211/Trabajo-SED/blob/main/IMG_WIKI/Displays%20a%20camara%20lenta.png)
 *Debido a la velocidad a la que cambian los displays (a pesar de que incluso se redujo para poder grabar el video) en algunas de las imágenes se ven dos displays encendidos a la vez. Es en cierto modo el efecto que se pretende conseguir de cara al ojo humano, haciendo que parezca que todos los displays están encendidos a la vez.
 
-# Simulación #
-<img width="1150" alt="image" src="https://user-images.githubusercontent.com/61050000/211195571-318783ac-7468-4372-9cc3-7f0e5365206c.png">
+## Simulaciones ##
+![image](https://user-images.githubusercontent.com/119267937/211196086-7995dcb5-b3e8-43fc-a8da-a1e7ac5fc95e.png)
+Con el testbench se puede ver cómo mientras RESET = 0, ningún display se encuentra activo, por lo que no se va a ver nada en la pantalla.
+Una vez RESET = 1:
+- DISP_SEL va cambiando (11111110, 11111101, etc), activando (a nivel bajo) el display correspondiente en cada momento.
+- DISP_DATA se encarga de encender los leds correspondientes al número que tiene que mostrar en el display activo.
 
-*NOTA: el divisor de frecuencia ha sido reconfigurado para el test porque no se puede simular más tiempo. En realidad, la velocidad de actualización de los displays sería del orden de 1000 veces superior.
+![image](https://user-images.githubusercontent.com/119267937/211196161-627f5763-0701-48ae-8680-00f72d3d7ccd.png)
+Así por ejemplo, cuando SPEED = 0101 (05), INCL = 0010 (02) y TIME_DATA = 0000000000000 (00:00):
+- Cuando DISP_SEL = 11111110, en el display de la izquierda se activan los segmentos correspondientes a un 0 y cuando DISP_SEL = 11111101, en el display contiguo se activan los segmentos correspondientes a un 5. Mostrando de forma conjunta la velocidad 05. 
+- De igual forma cuando DISP_SEL = 11111011, en el display de la izquierda se activan los segmentos correspondientes a un 0 y al activar DISP_SEL = 11110111, en el display contiguo se activan los segmentos correspondientes a un 2. Mostrando de forma conjunta la inclinación 02. 
+Así se va actualizando y mostrando la información correspondiente en cada display y cuando llega a la derecha vuelve a empezar el ciclo.
+De esta forma también se observa cómo cuando los valores de entrada cambian, pueden tardar un poco en actualizarse, o no hacerlo de izquierda a derecha, puesto que la selección de dígitos sigue su ciclo. Sin embargo, esto no supone ningún problema puesto que se hace a una frecuencia muy elevada, no siendo perceptible para el ojo humano.
+
+*NOTA: el divisor de frecuencia ha sido reconfigurado para el test para poder apreciar los cambios en un menor tiempo. En realidad, la velocidad de actualización de los displays sería del orden de 1000 veces superior.
