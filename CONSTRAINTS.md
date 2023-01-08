@@ -1,17 +1,16 @@
 # Restricciones #
 
-## Clock signal
+## Clock signal ##
 set_property -dict { PACKAGE_PIN E3    IOSTANDARD LVCMOS33 } [get_ports  CLK ]; #IO_L12P_T1_MRCC_35 Sch=clk100mhz
 create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports CLK];
 
 
-##Switches
+## Switches ##
 
 set_property -dict { PACKAGE_PIN J15   IOSTANDARD LVCMOS33 } [get_ports { START }]; #IO_L24N_T3_RS0_15 Sch=sw[0]
 
 
-
-## LEDs
+## LEDs ##
 
 set_property -dict { PACKAGE_PIN H17   IOSTANDARD LVCMOS33 } [get_ports { SPEED[0] }]; #IO_L18P_T2_A24_15 Sch=led[0]
 set_property -dict { PACKAGE_PIN K15   IOSTANDARD LVCMOS33 } [get_ports { SPEED[1] }]; #IO_L24P_T3_RS1_15 Sch=led[1]
@@ -30,7 +29,7 @@ set_property -dict { PACKAGE_PIN V12   IOSTANDARD LVCMOS33 } [get_ports { INCL[1
 set_property -dict { PACKAGE_PIN V11   IOSTANDARD LVCMOS33 } [get_ports { INCL[0] }]; #IO_L21N_T3_DQS_A06_D22_14 Sch=led[15]
 
 
-##7 segment display
+## 7 segment display ##
 
 set_property -dict { PACKAGE_PIN T10   IOSTANDARD LVCMOS33 } [get_ports { BCD_DATA[6] }]; #IO_L24N_T3_A00_D16_14 Sch=ca
 set_property -dict { PACKAGE_PIN R10   IOSTANDARD LVCMOS33 } [get_ports { BCD_DATA[5] }]; #IO_25_14 Sch=cb
@@ -51,7 +50,7 @@ set_property -dict { PACKAGE_PIN K2    IOSTANDARD LVCMOS33 } [get_ports { BCD_SE
 set_property -dict { PACKAGE_PIN U13   IOSTANDARD LVCMOS33 } [get_ports { BCD_SEL[0] }]; #IO_L23N_T3_A02_D18_14 Sch=an[7]
 
 
-##Buttons
+## Buttons ##
 
 set_property -dict { PACKAGE_PIN C12   IOSTANDARD LVCMOS33 } [get_ports { RESET }]; #IO_L3P_T0_DQS_AD1P_15 Sch=cpu_resetn
 
