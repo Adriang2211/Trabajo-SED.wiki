@@ -3,12 +3,12 @@ Se va a trabajar con dos sensores de humedad analógicos, uno situado en el dep�
 
 Estos sensores miden la diferencia de resistencia entre los electrodos. Si están en tierra mojada o sumergidos dan el máximo valor posible porque está ocurriendo un cortocircuito. Así, cuanto más seca esté la tierra o cuanto menos sumergido esté el sensor, más resistencia habrá y por lo tanto el valor medido por el sensor será menor.
 En primer lugar hay que realizar la conversión Analógico-Digital con la función:
-void HAL_ADC_ConvCpltCallback (ADC_HandleTypeDef * hadc)
+`void HAL_ADC_ConvCpltCallback (ADC_HandleTypeDef * hadc)`
 
-Así, posteriormente se puede detectar el nivel agua en el depósito: interesándonos si el valor medido por el sensor es 0 (no queda agua suficiente para el correcto funcionamiento de la bomba) o superior.
+Así, posteriormente se puede detectar el nivel agua en el depósito: interesándonos si el valor medido por el sensor es 0 (no queda agua suficiente para el correcto funcionamiento de la bomba) o superior. Función: `detec_lvl`
 
-Por otra parte, se calcula el porcentaje de humedad que detecta el sensor de la tierra, convirtiendo los valores de 0 a 4095 a porcentaje. Aunque para un valor menor de 1000 se ha establecido que el porcentaje de humedad que se mostrará será 0% por ajuste empírico.
+Por otra parte, se calcula el porcentaje de humedad que detecta el sensor de la tierra, convirtiendo los valores de 0 a 4095 a porcentaje. Aunque para un valor menor de 1000 se ha establecido que el porcentaje de humedad que se mostrará será 0% por ajuste empírico. Función: `humedad`
 
-Por último, los valores de humedad que se obtienen se van guardando y con ellos se calcula la media, de forma que ante algo de ruido que pueda modificar los valores de forma repentina, no salte el riego. Esto se ha realizado en la función del temporizador básico, para espaciar las medidas lo suficiente, puesto que el sistema trabaja a una velocidad muy alta.
+Por último, los valores de humedad que se obtienen se van guardando y con ellos se calcula la media, de forma que ante algo de ruido que pueda modificar los valores de forma repentina, no salte el riego. Esto se ha realizado en la función del temporizador básico, para espaciar las medidas lo suficiente, puesto que el sistema trabaja a una velocidad muy alta. Función: `void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim`
 
-Además, también se tiene como entrada el botón de la placa, con el cual se puede activar y detener el riego, además de configurar el reloj y la hora de regado. Por lo que se trata en una función callback con antirrebotes, la cual activa o desactiva un flag y puede detener el temporizador de riego.
+Además, también se tiene como entrada el botón de la placa, con el cual se puede activar y detener el riego, además de configurar el reloj y la hora de regado. Por lo que se trata en una función callback con antirrebotes, la cual activa o desactiva un flag y puede detener el temporizador de riego. Función: `void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)`
