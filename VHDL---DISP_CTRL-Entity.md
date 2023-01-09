@@ -180,6 +180,8 @@ Señales:
         );
 
 
+![image](https://user-images.githubusercontent.com/60939695/211402961-5f6c1ab5-439b-4162-8405-19acdbe77c3a.png)
+
 
 ## Displays en funcionamiento ##
 En las siguientes imágenes a "cámara lenta" se puede apreciar como se van iluminando los displays de uno en uno gracias a la selección hecha por DISP_SEL. Mientras que se ilumina cada uno de los displays, en paralelo se introducen los datos adecuados en el decodificador de BCD a 7 segmentos gracias al multiplexor de 8 entradas.
